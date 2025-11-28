@@ -6,7 +6,7 @@ author:     Claudia Antunes
 from math import pi, sin, cos, ceil, sqrt
 from itertools import product
 from datetime import datetime
-from typing import Any, Callable
+from typing import Callable
 from numpy import array, ndarray, arange, std, set_printoptions
 from matplotlib.collections import PathCollection
 from matplotlib.colorbar import Colorbar
@@ -605,21 +605,11 @@ def apply_feature_selection(
 DELTA_IMPROVE: float = 0.001
 
 
-def _safe_roc_auc(y_true, y_score, **kwargs):
-    """Return ROC AUC when possible, otherwise fall back to 0.0."""
-    try:
-        if len(set(y_true)) < 2:
-            return 0.0
-        return roc_auc_score(y_true, y_score, **kwargs)
-    except ValueError:
-        return 0.0
-
-
 CLASS_EVAL_METRICS: dict[str, Callable] = {
     "accuracy": accuracy_score,
     "recall": recall_score,
     "precision": precision_score,
-    "auc": _safe_roc_auc,
+    "auc": roc_auc_score,
     "f1": f1_score,
 }
 
@@ -755,17 +745,9 @@ def plot_roc_chart(tstY: ndarray, predictions: dict, ax: Axes = None, target: st
 def plot_evaluation_results(model, trn_y, prd_trn, tst_y, prd_tst, labels: ndarray) -> ndarray:
     evaluation: dict = {}
     for key in CLASS_EVAL_METRICS:
-        metric_fn = CLASS_EVAL_METRICS[key]
-
-        def safe_metric(y_true, y_pred):
-            try:
-                return metric_fn(y_true, y_pred)
-            except ValueError:
-                return 0.0
-
         evaluation[key] = [
-            safe_metric(trn_y, prd_trn),
-            safe_metric(tst_y, prd_tst),
+            CLASS_EVAL_METRICS[key](trn_y, prd_trn),
+            CLASS_EVAL_METRICS[key](tst_y, prd_tst),
         ]
 
     params_st: str = "" if () == model["params"] else str(model["params"])
@@ -785,16 +767,7 @@ def plot_evaluation_results(model, trn_y, prd_trn, tst_y, prd_tst, labels: ndarr
 # ---------------------------------------
 
 
-try:
-    from statsmodels.tsa.seasonal import DecomposeResult, seasonal_decompose
-except ModuleNotFoundError as exc:
-    DecomposeResult = Any  # type: ignore
-
-    def seasonal_decompose(*args, **kwargs):  # type: ignore
-        """Fallback that highlights the missing optional dependency."""
-        raise ModuleNotFoundError(
-            "statsmodels is required for seasonal decomposition utilities."
-        ) from exc
+from statsmodels.tsa.seasonal import DecomposeResult, seasonal_decompose
 
 
 def plot_ts_multivariate_chart(data: DataFrame, title: str) -> list[Axes]:
