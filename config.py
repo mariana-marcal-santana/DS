@@ -1,17 +1,11 @@
-from pathlib import Path
-from warnings import simplefilter
-
-from cycler import cycler
-from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.pyplot import rcParams, style
+from matplotlib.colors import LinearSegmentedColormap
+from warnings import simplefilter
+from cycler import cycler
 
 # _________________________________________ STYLE ____________________________________________________
 simplefilter("ignore")
-STYLE_PATH = Path(__file__).resolve().parent.parent / "dslabs.mplstyle"
-if STYLE_PATH.exists():
-    style.use(str(STYLE_PATH))
-else:
-    raise FileNotFoundError(f"Custom Matplotlib style not found at {STYLE_PATH}")
+style.use("dslabs.mplstyle")
 
 HATCHES = [".", "..", "...", "o"]  # ['/', '+', 'X', '*'] #'oo', 'OO', '..'
 
