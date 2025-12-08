@@ -2,10 +2,14 @@ from matplotlib.pyplot import rcParams, style
 from matplotlib.colors import LinearSegmentedColormap
 from warnings import simplefilter
 from cycler import cycler
+import os
+import matplotlib.style as style
+
 
 # _________________________________________ STYLE ____________________________________________________
 simplefilter("ignore")
-style.use("dslabs.mplstyle")
+current_dir = os.path.dirname(os.path.abspath(__file__))
+style.use(os.path.join(current_dir, "dslabs.mplstyle"))
 
 HATCHES = [".", "..", "...", "o"]  # ['/', '+', 'X', '*'] #'oo', 'OO', '..'
 
