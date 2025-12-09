@@ -7,3 +7,4 @@ flights_truncate_outliers.csv
 flights_replacing_outliers.csv
 ReleasableAircraft
 DSLabs
+!forecasting/**/*.py
