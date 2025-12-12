@@ -1,0 +1,59 @@
+{
+  "project_name": "Flight Delay Prediction System",
+  "version": "1.0",
+  "pipeline": {
+    "file": "pipeline.joblib",
+    "description_file": "pipeline_desc.txt"
+  },
+  "models": [
+    {
+      "id": "nb",
+      "name": "Naïve Bayes",
+      "file": "model_nb.joblib",
+      "params_file": "params_nb.txt",
+      "is_default": false
+    },
+    {
+      "id": "lr",
+      "name": "Logistic Regression",
+      "file": "model_lr.joblib",
+      "params_file": "params_lr.txt",
+      "is_default": false
+    },
+    {
+      "id": "knn",
+      "name": "K-Nearest Neighbors",
+      "file": "model_knn.joblib",
+      "params_file": "params_knn.txt",
+      "is_default": false
+    },
+    {
+      "id": "dt",
+      "name": "Decision Tree",
+      "file": "model_dt.joblib",
+      "params_file": "params_dt.txt",
+      "is_default": false
+    },
+    {
+      "id": "mlp",
+      "name": "Multi-layer Perceptron",
+      "file": "model_mlp.joblib",
+      "params_file": "params_mlp.txt",
+      "is_default": false
+    },
+    {
+      "id": "rf",
+      "name": "Random Forest",
+      "file": "model_rf.joblib",
+      "params_file": "params_rf.txt",
+      "is_default": true
+    },
+    {
+      "id": "gb",
+      "name": "Gradient Boosting",
+      "file": "model_gb.joblib",
+      "params_file": "params_gb.txt",
+      "is_default": false
+    }
+  ]
+}
