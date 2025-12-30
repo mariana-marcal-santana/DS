@@ -1,4 +1,10 @@
 scikit-learn
-fastapi
 pandas
 joblib
+flask
+flask-cors
+pytest
+requests
+httpx
+playwright
+pytest-playwright

@@ -1,15 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flight Delay Prediction</title>
-    <link rel="stylesheet" href="styles.css">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <div id="app">
-        <h1>Flight Delay Prediction</h1>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1><i class="fa-solid fa-plane"></i> Flight Delay Analytics</h1>
+                <p class="subtitle">Predictive Modeling Dashboard</p>
+            </div>
+            <!-- Optional: User profile placeholder or status could go here -->
+        </header>
+
+        <!-- Segmented Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('single')"><i class="fa-solid fa-bolt"></i> Single
+                Prediction</button>
+            <button class="tab-btn" onclick="switchTab('batch')"><i class="fa-solid fa-layer-group"></i> Batch
+                Evaluation</button>
+        </div>
+
+        <!-- MODE 1: Single Prediction -->
+        <div id="tab-single" class="tab-content active">
+            <div class="card">
+                <h2><i class="fa-solid fa-sliders"></i> Prediction Parameters</h2>
+                <form id="predict-form">
+
+                    <div class="form-group">
+                        <label for="model-select-single">Prediction Model</label>
+                        <div class="input-group">
+                            <!-- Use same icon as single prediction for consistency -->
+                            <i class="fa-solid fa-brain input-icon"></i>
+                            <!-- Custom Dropdown Container -->
+                            <div class="custom-select-wrapper" id="wrapper-single">
+                                <input type="hidden" id="model-select-single" name="model_id">
+                                <div class="custom-select-trigger">
+                                    <span class="trigger-text">Select a model</span>
+                                    <div class="custom-arrow"></div>
+                                </div>
+                                <ul class="custom-options">
+                                    <!-- Options populated by JS as li elements -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New 8-Field Grid -->
+                    <div class="grid-2">
+                        <!-- 1. Date of Flight -->
+                        <div class="form-group">
+                            <label for="FlightDate">Date of Flight</label>
+                            <div class="input-group">
+                                <i class="fa-solid fa-calendar input-icon"></i>
+                                <input type="date" id="FlightDate" name="FlightDate" required>
+                            </div>
+                        </div>
+
+                        <!-- 2. Marketing Airline -->
+                        <div class="form-group">
+                            <label for="Marketing_Airline_Network">Marketing Airline</label>
+                            <div class="input-group">
+                                <i class="fa-solid fa-ticket input-icon"></i>
+                                <input type="text" id="Marketing_Airline_Network" name="Marketing_Airline_Network"
+                                    placeholder="e.g. AA" required>
+                            </div>
+                        </div>
+
+                        <!-- 3. Operating Airline -->
+                        <div class="form-group">
+                            <label for="Operating_Airline">Operating Airline</label>
+                            <div class="input-group">
+                                <i class="fa-solid fa-plane input-icon"></i>
+                                <input type="text" id="Operating_Airline" name="Operating_Airline" placeholder="e.g. AA"
+                                    required>
+                            </div>
+                        </div>
+
+                        <!-- 4. Origin -->
+                        <div class="form-group">
+                            <label for="Origin">Origin Airport</label>
+                            <div class="input-group">
+                                <i class="fa-solid fa-plane-departure input-icon"></i>
+                                <input type="text" id="Origin" name="Origin" placeholder="e.g. LAX" required>
+                            </div>
+                        </div>
+
+                        <!-- 5. Destination -->
+                        <div class="form-group">
+                            <label for="Dest">Destination Airport</label>
+                            <div class="input-group">
+                                <i class="fa-solid fa-plane-arrival input-icon"></i>
+                                <input type="text" id="Dest" name="Dest" placeholder="e.g. JFK" required>
+                            </div>
+                        </div>
+
+                        <!-- 6. Scheduled Departure -->
+                        <div class="form-group">
+                            <label for="CRSDepTime">Scheduled Dep. (HHMM)</label>
+                            <div class="input-group">
+                                <i class="fa-regular fa-clock input-icon"></i>
+                                <input type="number" id="CRSDepTime" name="CRSDepTime" placeholder="e.g. 1430" required>
+                            </div>
+                        </div>
+
+                        <!-- 7. Scheduled Arrival -->
+                        <div class="form-group">
+                            <label for="CRSArrTime">Scheduled Arr. (HHMM)</label>
+                            <div class="input-group">
+                                <i class="fa-solid fa-clock input-icon"></i>
+                                <input type="number" id="CRSArrTime" name="CRSArrTime" placeholder="e.g. 1845" required>
+                            </div>
+                        </div>
+
+                        <!-- 8. Scheduled Duration -->
+                        <div class="form-group">
+                            <label for="CRSElapsedTime">Duration (minutes)</label>
+                            <div class="input-group">
+                                <i class="fa-solid fa-hourglass-half input-icon"></i>
+                                <input type="number" id="CRSElapsedTime" name="CRSElapsedTime" placeholder="e.g. 240"
+                                    required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="btn-predict">
+                        <span>Run Prediction</span>
+                        <i class="fa-solid fa-spinner fa-spin loading-icon" style="display: none;"></i>
+                    </button>
+                </form>
+
+                <div id="result-single" class="result-box"></div>
+            </div>
+        </div>
+
+        <!-- MODE 2: Batch Evaluation -->
+        <div id="tab-batch" class="tab-content">
+            <div class="card">
+                <h2><i class="fa-solid fa-chart-bar"></i> Batch Performance Analysis</h2>
+
+                <form id="evaluate-form">
+                    <div class="form-group">
+                        <label for="model-select-batch">Target Model</label>
+                        <div class="input-group">
+                            <!-- Use same icon as single prediction for consistency -->
+                            <i class="fa-solid fa-brain input-icon"></i>
+                            <!-- Custom Dropdown Container -->
+                            <div class="custom-select-wrapper" id="wrapper-batch">
+                                <input type="hidden" id="model-select-batch" name="model_id">
+                                <div class="custom-select-trigger">
+                                    <span class="trigger-text">Select a model</span>
+                                    <div class="custom-arrow"></div>
+                                </div>
+                                <ul class="custom-options">
+                                    <!-- Options populated by JS as li elements -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Dataset Upload</label>
+
+                        <!-- Drag & Drop Zone -->
+                        <div id="drop-zone" class="drag-drop-zone">
+                            <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+                            <p class="drop-text">Drag CSV file here</p>
+                            <p class="or-text">or <button type="button" class="btn-browse"
+                                    onclick="document.getElementById('csv-file').click()">browse</button></p>
+                            <input type="file" id="csv-file" accept=".csv" hidden>
+                        </div>
+
+                        <!-- Selected File Card (Hidden by default) -->
+                        <div id="selected-file-card" class="file-card" style="display: none;">
+                            <div class="file-info">
+                                <i class="fa-solid fa-file-csv file-icon"></i>
+                                <span id="file-name-display" class="file-name-text">filename.csv</span>
+                            </div>
+                            <button type="button" class="btn-remove-file" onclick="removeFile()">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="btn-evaluate" disabled>
+                        <span>Calculate Metrics</span>
+                        <i class="fa-solid fa-spinner fa-spin loading-icon" style="display: none;"></i>
+                    </button>
+                </form>
+
+                <div id="result-batch" class="result-box"></div>
+            </div>
+        </div>
+
     </div>
+
     <script src="script.js"></script>
 </body>
+
 </html>

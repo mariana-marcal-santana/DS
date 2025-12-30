@@ -1,0 +1,4 @@
+FlightDate,Marketing_Airline_Network,Operating_Airline,Origin,Dest,CRSDepTime,CRSArrTime,CRSElapsedTime,Delay
+2023-01-01,AA,AA,JFK,LAX,0800,1100,360,0
+2023-01-02,DL,DL,LAX,JFK,1400,2200,300,1
+2023-01-03,UA,UA,SFO,ORD,0900,1500,240,0

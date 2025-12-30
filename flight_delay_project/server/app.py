@@ -1,5 +1,232 @@
-# Flight Delay Prediction Server
 import os
+import glob
+import joblib
+import pandas as pd
+from flask import Flask, request, jsonify
+from flask_cors import CORS
+from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
+# Critical Import: Required for unpickling the pipeline custom class
+from pipeline.utils import FlightFeatureEngineer
 
-if __name__ == "__main__":
-    print("Flight Delay Prediction Server Placeholder")
+app = Flask(__name__)
+# Enable CORS so the frontend (port 5500/8080) can communicate with this server (port 5000)
+CORS(app)
+
+# --- Configuration ---
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_DIR = os.path.join(BASE_DIR, "prediction_objects")
+PIPELINE_PATH = os.path.join(BASE_DIR, "pipeline", "pipeline.joblib")
+
+# Global Stores
+LOADED_MODELS = {} # Dictionary to store model objects: { "dt": model }
+MODEL_METADATA = [] # List for the frontend: [ {"id": "dt", "name": "Decision Trees"}, ... ]
+PIPELINE = None
+
+# Specific Model Name Mapping as requested
+NAME_MAPPING = {
+    "dt": "Decision Trees",
+    "gb": "Gradient Boosting",
+    "knn": "KNN",
+    "lr": "Logistic Regression",
+    "mlp": "Multi-layer perceptron",
+    "nb": "naive bayes",
+    "rf": "Random Forests"
+}
+
+def load_startup_artifacts():
+    """
+    Loads the pipeline and all models from the disk on startup.
+    Populates LOADED_MODELS and MODEL_METADATA.
+    """
+    global PIPELINE, LOADED_MODELS, MODEL_METADATA
+    
+    print("--- Starting Server Artifact Loading ---")
+
+    # 1. Load Pipeline
+    if not os.path.exists(PIPELINE_PATH):
+        print(f"CRITICAL WARNING: Pipeline file not found at {os.path.abspath(PIPELINE_PATH)}")
+        # We continue, but predictions will fail.
+    else:
+        try:
+            PIPELINE = joblib.load(PIPELINE_PATH)
+            print(f"SUCCESS: Loaded Pipeline from {PIPELINE_PATH}")
+        except Exception as e:
+            print(f"CRITICAL ERROR: Failed to load pipeline. {e}")
+
+    # 2. Scan and Load Models
+    if not os.path.exists(MODEL_DIR):
+        print(f"ERROR: Model directory '{MODEL_DIR}' does not exist.")
+        return False
+
+    # Find all .joblib files in prediction_objects
+    search_pattern = os.path.join(MODEL_DIR, "*.joblib")
+    found_files = glob.glob(search_pattern)
+    
+    if not found_files:
+        print(f"WARNING: No .joblib files found in {MODEL_DIR}")
+
+    for filepath in found_files:
+        filename = os.path.basename(filepath)
+        
+        # Extract ID: "model_dt.joblib" -> "dt", "model_knn.joblib" -> "knn"
+        base_name = os.path.splitext(filename)[0]
+        
+        # User requested specific logic: Force remove "model_" prefix if matches
+        if base_name.startswith("model_"):
+             model_id = base_name[6:] # Slice off "model_"
+        else:
+             model_id = base_name
+             
+        # Skip the pipeline file if it accidentally ended up in this folder
+        if "pipeline" in model_id:
+            continue
+
+        # Get the "Pretty Name" for the UI
+        display_name = NAME_MAPPING.get(model_id, model_id)
+
+        try:
+            model = joblib.load(filepath)
+            LOADED_MODELS[model_id] = model
+            
+            MODEL_METADATA.append({
+                "id": model_id,
+                "name": display_name
+            })
+            print(f"SUCCESS: Loaded {model_id} ('{display_name}')")
+            
+        except Exception as e:
+            print(f"ERROR: Failed to load model file {filename}: {e}")
+
+    # Sort alphabetical for better UI experience
+    MODEL_METADATA.sort(key=lambda x: x["name"])
+    
+    print(f"--- Startup Complete. {len(LOADED_MODELS)} models loaded. ---")
+    print(f"DEBUG: Final Loaded Model Keys: {list(LOADED_MODELS.keys())}")
+    return True
+
+# Initialize data loading immediately when this file is imported/run
+initialization_success = load_startup_artifacts()
+
+
+# --- API Endpoints ---
+
+@app.route('/api/models', methods=['GET'])
+def list_models():
+    """
+    Endpoint for Frontend to fetch the list of available models.
+    """
+    return jsonify(MODEL_METADATA)
+
+
+@app.route('/api/predict-single', methods=['POST'])
+def predict_single():
+    """
+    Endpoint for Single Prediction.
+    Expects JSON: { "model_name": "dt", "data": { "airline": "AA", ... } }
+    """
+    if PIPELINE is None:
+        return jsonify({"error": "Server Pipeline not loaded. Cannot process data."}), 500
+
+    try:
+        req_data = request.json
+        model_name = req_data.get("model_name")
+        instance_data = req_data.get("data")
+        
+        if not model_name or not instance_data:
+            return jsonify({"error": "Missing 'model_name' or 'data'"}), 400
+            
+        if model_name not in LOADED_MODELS:
+            return jsonify({"error": f"Model '{model_name}' not found."}), 404
+            
+        model = LOADED_MODELS[model_name]
+        
+        # 1. Create DataFrame from input
+        df = pd.DataFrame([instance_data])
+        
+        # 2. Transform Data using Pipeline
+        X_transformed = PIPELINE.transform(df)
+        
+        # 3. Predict
+        prediction = model.predict(X_transformed)
+        
+        # Handle numpy types
+        result = prediction[0]
+        if hasattr(result, "item"):
+             result = result.item()
+             
+        return jsonify({"prediction": result})
+
+    except Exception as e:
+        return jsonify({"error": f"Prediction Error: {str(e)}"}), 500
+
+
+@app.route('/api/evaluate-models', methods=['POST'])
+def evaluate_models():
+    """
+    Endpoint for Batch Evaluation.
+    Expects Multipart File Upload: 'file' (CSV/JSON)
+    Returns metrics for ALL loaded models.
+    """
+    if not initialization_success:
+        return jsonify({"error": "Server initialization failed."}), 500
+        
+    if 'file' not in request.files:
+        return jsonify({"error": "No file uploaded"}), 400
+
+    file = request.files['file']
+    if file.filename == '':
+        return jsonify({"error": "Empty filename"}), 400
+    
+    try:
+        # 1. Parse File
+        if file.filename.endswith('.json'):
+            df = pd.read_json(file)
+        else:
+            df = pd.read_csv(file)
+            
+        # 2. Find Target Column (Smart Defaulting)
+        target_col = "Delay"
+        lower_cols = [c.lower() for c in df.columns]
+        if "delay" in lower_cols: target_col = df.columns[lower_cols.index("delay")]
+        elif "target" in lower_cols: target_col = df.columns[lower_cols.index("target")]
+        else: target_col = df.columns[-1]
+
+        if target_col not in df.columns:
+            return jsonify({"error": f"Target column '{target_col}' not found"}), 400
+
+        X = df.drop(columns=[target_col])
+        y = df[target_col]
+        
+        # 3. Transform Features
+        X_tf = PIPELINE.transform(X)
+        
+        # 4. Evaluate Models
+        results = []
+        for model_id, model in LOADED_MODELS.items():
+            d_name = NAME_MAPPING.get(model_id, model_id)
+            try:
+                pred = model.predict(X_tf)
+                acc = accuracy_score(y, pred)
+                f1 = f1_score(y, pred, average='weighted', zero_division=0)
+                prec = precision_score(y, pred, average='weighted', zero_division=0)
+                rec = recall_score(y, pred, average='weighted', zero_division=0)
+                
+                results.append({
+                    "model": model_id,
+                    "display_name": d_name,
+                    "accuracy": round(acc, 4),
+                    "f1_score": round(f1, 4),
+                    "precision": round(prec, 4),
+                    "recall": round(rec, 4)
+                })
+            except Exception as e:
+                results.append({"model": model_id, "error": str(e)})
+        
+        return jsonify(results)
+
+    except Exception as e:
+        return jsonify({"error": f"Evaluation Error: {str(e)}"}), 500
+
+if __name__ == '__main__':
+    print("Starting Flask server...")
+    app.run(debug=True, port=5000)
