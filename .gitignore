@@ -9,3 +9,7 @@ ReleasableAircraft
 DSLabs
 !forecasting/**/*.py
 !flight_delay_project/**/*.py
+report.aux
+report.log
+report.out
+report.pdf
