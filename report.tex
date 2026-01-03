@@ -24,7 +24,6 @@
 \usepackage{subcaption}
 \usepackage{geometry}
 \usepackage[section]{placeins}
-\usepackage{subcaption}
 \usepackage{float}
 \geometry{margin=2cm, bmargin=2cm, tmargin=3cm}
 
@@ -295,22 +294,36 @@
 \ctext[RGB]{190,190,190}{Shall contain all relevant information and charts respecting to the data sparsity perspective, such as domain coverage and correlation among variables.  \textbf{Shall not exceed 500 characters.}}
 
 \begin{figure}[H]
-%\centering\includegraphics[scale=0.95]{}
+\begin{subfigure}[b]{0.45\textwidth}
+        \includegraphics[width=\textwidth]{report_images/traffic_accidents_sparsity_study.png}
+        \label{fig:dataset2_sparsity_4}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \includegraphics[width=\textwidth]{report_images/traffic_accidents_sparsity_per_class_study.png}
+        \label{fig:dataset2_sparsity_5}
+\end{subfigure}
 \caption{Sparsity analysis for dataset 1}
 \end{figure}
 
 \begin{figure}[H]
-%\centering\includegraphics[scale=0.95]{}
+\begin{subfigure}[b]{0.45\textwidth}
+        \includegraphics[width=\textwidth]{report_images/Combined_Flights_2022_sparsity_study.png}
+        \label{fig:dataset2_sparsity_4}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \includegraphics[width=\textwidth]{report_images/Combined_Flights_2022_sparsity_per_class_study.png}
+        \label{fig:dataset2_sparsity_5}
+\end{subfigure}
 \caption{Sparsity analysis for dataset 2}
 \end{figure}
 
 \begin{figure}[H]
-%\centering\includegraphics[scale=0.95]{}
+\centering\includegraphics[width=0.75\textwidth]{report_images/correlation_dataset1.png}
 \caption{Correlation analysis for dataset 1}
 \end{figure}
 
 \begin{figure}[H]
-%\centering\includegraphics[scale=0.95]{}
+\centering\includegraphics[width=0.75\textwidth]{report_images/correlation_dataset2.png}
 \caption{Correlation analysis for dataset 2}
 \end{figure}
 
