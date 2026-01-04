@@ -1,0 +1,7 @@
+{
+    "imputer": "Mean",
+    "outlier": "Keep",
+    "scaler": "MinMax",
+    "balancer": "Undersample",
+    "selection": "All"
+}

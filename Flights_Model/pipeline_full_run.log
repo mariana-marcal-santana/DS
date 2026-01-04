@@ -1,0 +1,362 @@
+--- [Main] Starting Pipeline ---
+   [Main] Loading Auxiliary Data...
+
+=== STEP 1: OPTIMIZATION ===
+   [Main] Loading Raw Data (Sample: 300000)...
+   [Main] Applying Feature Engineering...
+   [FlightFeatureEngineer] Plane Lookup Built: 308200 entries.
+--- [Experiments] Running DSLabs Optimization (Judge: NB+KNN) ---
+-> Testing Imputation...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   Mean: AvgRec=0.0758 (NB=0.13, KNN=0.02)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   Median: AvgRec=0.0758 (NB=0.13, KNN=0.02)
+-> Testing Outliers...
+   Keep: AvgRec=0.0758 (NB=0.13, KNN=0.02)
+   Winsorize: AvgRec=0.1145 (NB=0.21, KNN=0.02)
+   Drop: AvgRec=0.2098 (NB=0.39, KNN=0.03)
+   Replace: AvgRec=0.1104 (NB=0.20, KNN=0.02)
+-> Testing Scaling...
+   Standard: AvgRec=0.1252 (NB=0.13, KNN=0.12)
+   MinMax: AvgRec=0.1290 (NB=0.13, KNN=0.13)
+   Robust: AvgRec=0.0932 (NB=0.13, KNN=0.06)
+-> Testing Balancing...
+   None: AvgRec=0.1290 (NB=0.13, KNN=0.13)
+   Undersample: AvgRec=0.7243 (NB=0.67, KNN=0.78)
+   SMOTE: AvgRec=0.6024 (NB=0.69, KNN=0.52)
+-> Testing Selection...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   All: AvgRec=0.7243 (NB=0.67, KNN=0.78)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   Variance: AvgRec=0.6873 (NB=0.65, KNN=0.72)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   KBest: AvgRec=0.7243 (NB=0.67, KNN=0.78)
+--- Optimization Winning Config: {'imputer': 'Mean', 'outlier': 'Keep', 'scaler': 'MinMax', 'balancer': 'Undersample', 'selection': 'All'} ---
+-> Generating Feature Selection Study Plots...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.8)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.85)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.95)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.99)
+-> Generating PCA Study Plots...
+-> Testing Feature Generation Impact...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   Feature Generation Impact: Raw=0.7853 vs Full=0.7243
+   -> Applying Final Prep (Full Best Pipeline with Undersampling) for PCA Study...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   -> Generating PCA Study...
+
+--- [Main] Reloading Full Data for Grid Search (Optimized Distribution) ---
+   [Main] Using specified sample size for Grid Search: 300000
+   [Main] Loading Raw Data (Sample: 300000)...
+   [Main] Applying Feature Engineering...
+   [FlightFeatureEngineer] Plane Lookup Built: 308200 entries.
+   [Main] Best Config Loaded: {'imputer': 'Mean', 'outlier': 'Keep', 'scaler': 'MinMax', 'balancer': 'Undersample', 'selection': 'All'}
+   [Main] Running Grid Search on 267231 samples...
+--- [GridTrainer] Phase 4: Full Optimization (Mode: search, Config: {'imputer': 'Mean', 'outlier': 'Keep', 'scaler': 'MinMax', 'balancer': 'Undersample', 'selection': 'All'}) ---
+-> Processing NB...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   Best: {'model__var_smoothing': 0.1} (CV Recall: 0.6855)
+   -> Optimizing Threshold for F1-Score (Recall Focus)...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+      Best Threshold: 0.85 (CV F1: 0.1577)
+   -> Generating Overfitting Plot for NB...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+-> Processing LR...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   Best: {'model__C': 1, 'model__solver': 'lbfgs'} (CV Recall: 0.7179)
+      [Plot] Generating 2D Heatmap for LR...
+   -> Optimizing Threshold for F1-Score (Recall Focus)...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+      Best Threshold: 0.80 (CV F1: 0.1884)
+   -> Generating Overfitting Plot for LR...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+-> Processing KNN...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   Best: {'model__n_neighbors': 9, 'model__weights': 'distance'} (CV Recall: 0.7831)
+      [Plot] Generating 2D Heatmap for KNN...
+   -> Optimizing Threshold for F1-Score (Recall Focus)...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+      Best Threshold: 0.85 (CV F1: 0.2182)
+   -> Generating Overfitting Plot for KNN...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+-> Processing DT...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   Best: {'model__max_depth': 10, 'model__min_samples_leaf': 1} (CV Recall: 0.7621)
+      [Plot] Generating 2D Heatmap for DT...
+   -> Optimizing Threshold for F1-Score (Recall Focus)...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+      Best Threshold: 0.85 (CV F1: 0.1361)
+   -> Generating Overfitting Plot for DT...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+-> Processing RF...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   Best: {'model__max_depth': 20, 'model__n_estimators': 100} (CV Recall: 0.8100)
+      [Plot] Generating 2D Heatmap for RF...
+   -> Optimizing Threshold for F1-Score (Recall Focus)...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+      Best Threshold: 0.80 (CV F1: 0.2871)
+   -> Generating Overfitting Plot for RF...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+-> Processing GB...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   Best: {'model__learning_rate': 0.1, 'model__n_estimators': 100} (CV Recall: 0.7725)
+      [Plot] Generating 2D Heatmap for GB...
+   -> Optimizing Threshold for F1-Score (Recall Focus)...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+      Best Threshold: 0.80 (CV F1: 0.2545)
+   -> Generating Overfitting Plot for GB...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+-> Processing MLP...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   Best: {'model__activation': 'tanh', 'model__hidden_layer_sizes': (100,)} (CV Recall: 0.7569)
+      [Plot] Generating 2D Heatmap for MLP...
+   -> Optimizing Threshold for F1-Score (Recall Focus)...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+      Best Threshold: 0.80 (CV F1: 0.1894)
+   -> Generating Overfitting Plot for MLP...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+--- Params saved to best_params.json ---
+--- Grid Training Complete ---
+
+--- [Main] Pipeline Finished Successfully ---
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+--- [Main] Starting Pipeline ---
+   [Main] Loading Auxiliary Data...
+
+=== STEP 2: TRAINING (FINAL / GRID) ===
+   [Main] Loading Raw Data (Sample: None)...
+   [Main] Applying Feature Engineering...
+   [FlightFeatureEngineer] Plane Lookup Built: 308200 entries.
+--- [GridTrainer] Phase 4: Full Optimization (Mode: train, Config: {'imputer': 'Mean', 'outlier': 'Keep', 'scaler': 'MinMax', 'balancer': 'Undersample', 'selection': 'All'}) ---
+   [Mode] Loading Best Parameters for Final Training...
+-> Processing NB...
+   Loading Params: {'model__var_smoothing': 0.1}
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [Serialization] Saving NB to models/NB_final.joblib...
+   -> Optimizing Threshold for F1-Score (Recall Focus)...
+      [Info] Optimizing threshold on full set (2617792 rows). This may take a while...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+      Best Threshold: 0.70 (CV F1: 0.0816)
+-> Processing LR...
+   Loading Params: {'model__C': 1, 'model__solver': 'lbfgs'}
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [Serialization] Saving LR to models/LR_final.joblib...
+   -> Optimizing Threshold for F1-Score (Recall Focus)...
+      [Info] Optimizing threshold on full set (2617792 rows). This may take a while...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+      Best Threshold: 0.65 (CV F1: 0.0901)
+-> Processing KNN...
+   Loading Params: {'model__n_neighbors': 9, 'model__weights': 'distance'}
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [Serialization] Saving KNN to models/KNN_final.joblib...
+   -> Optimizing Threshold for F1-Score (Recall Focus)...
+      [Info] Optimizing threshold on full set (2617792 rows). This may take a while...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+      Best Threshold: 0.80 (CV F1: 0.1448)
+-> Processing DT...
+   Loading Params: {'model__max_depth': 10, 'model__min_samples_leaf': 1}
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [Serialization] Saving DT to models/DT_final.joblib...
+   -> Optimizing Threshold for F1-Score (Recall Focus)...
+      [Info] Optimizing threshold on full set (2617792 rows). This may take a while...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+      Best Threshold: 0.80 (CV F1: 0.1726)
+-> Processing RF...
+   Loading Params: {'model__max_depth': 20, 'model__n_estimators': 100}
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [Serialization] Saving RF to models/RF_final.joblib...
+   -> Optimizing Threshold for F1-Score (Recall Focus)...
+      [Info] Optimizing threshold on full set (2617792 rows). This may take a while...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+      Best Threshold: 0.80 (CV F1: 0.3469)
+-> Processing GB...
+   Loading Params: {'model__learning_rate': 0.1, 'model__n_estimators': 100}
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [Serialization] Saving GB to models/GB_final.joblib...
+   -> Optimizing Threshold for F1-Score (Recall Focus)...
+      [Info] Optimizing threshold on full set (2617792 rows). This may take a while...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+      Best Threshold: 0.70 (CV F1: 0.1705)
+-> Processing MLP...
+   Loading Params: {'model__activation': 'tanh', 'model__hidden_layer_sizes': [100]}
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [Serialization] Saving MLP to models/MLP_final.joblib...
+   -> Optimizing Threshold for F1-Score (Recall Focus)...
+      [Info] Optimizing threshold on full set (2617792 rows). This may take a while...
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+   [CorrelationSelector] Dropping 0 features (Threshold 0.9)
+      Best Threshold: 0.70 (CV F1: 0.1439)
+--- Grid Training Complete ---
+
+--- [Main] Pipeline Finished Successfully ---

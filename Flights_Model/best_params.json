@@ -1,0 +1,31 @@
+{
+    "NB": {
+        "model__var_smoothing": 0.1
+    },
+    "LR": {
+        "model__C": 1,
+        "model__solver": "lbfgs"
+    },
+    "KNN": {
+        "model__n_neighbors": 9,
+        "model__weights": "distance"
+    },
+    "DT": {
+        "model__max_depth": 10,
+        "model__min_samples_leaf": 1
+    },
+    "RF": {
+        "model__max_depth": 20,
+        "model__n_estimators": 100
+    },
+    "GB": {
+        "model__learning_rate": 0.1,
+        "model__n_estimators": 100
+    },
+    "MLP": {
+        "model__activation": "tanh",
+        "model__hidden_layer_sizes": [
+            100
+        ]
+    }
+}
