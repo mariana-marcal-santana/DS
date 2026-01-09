@@ -41,7 +41,7 @@
 \AddToShipoutPictureBG*{
 \AtPageUpperLeft{
 \hspace{19.5cm}
-\raisebox{-2.5cm}{\makebox[0pt][r]{\fontsize{36}{1cm}\selectfont DS 2024\par}}}}
+\raisebox{-2.5cm}{\makebox[0pt][r]{\fontsize{36}{1cm}\selectfont DS 2025\par}}}}
 
 \AddToShipoutPictureBG*{
 \AtPageUpperLeft{
@@ -75,11 +75,10 @@
 \end{center}
 
 \section{DATA PROFILING}
-\ctext[RGB]{190,190,190}{May be used to describe any useful observation about the data, and that was used in the current project. An example is the use of any domain knowledge to process the data or evaluate the results. \textbf{Shall not exceed 200 characters.}}
+\ctext[RGB]{190,190,190}{It shall contain all relevant information collected during the data profiling, as well as its expected impact on the
+subsequent analysis. Shall not exceed 1000 characters (including spaces).}
 
 \subsection*{\textit{Data Dimensionality}}
-\ctext[RGB]{190,190,190}{Shall contain all relevant information and charts respecting to the data dimensionality perspective, such as the number of records and number of dimensions, and their impact on the following analysis. \textbf{Shall not exceed 500 characters.}}
-
 \begin{figure}[H]
     \centering
     % --- Imagem da Esquerda ---
@@ -135,8 +134,6 @@
 \end{figure}
 
 \subsection*{\textit{Data Distribution}}
-\ctext[RGB]{190,190,190}{Shall contain all relevant information and charts respecting to the data distribution perspective, such as each variable distribution, type, domain and range. May be used to describe any useful observation about the data, and that was used in the current project.  \textbf{Shall not exceed 500 characters.}} 
-
 \begin{figure}[H]
     \centering
         % --- Imagem da Esquerda ---
@@ -178,13 +175,25 @@
 \end{figure}
 
 \begin{figure}[H]
-%\centering\includegraphics[scale=0.95]{}
-\caption{Histograms for dataset 1} %(with distributions is enough)
+    \centering
+    \includegraphics[scale=0.45]{report_images/traffic_accidents_histograms_symbolic.png}
+    \caption{Histograms for dataset 1} %(with distributions is enough)
 \end{figure}
 
 \begin{figure}[H]
-%\centering\includegraphics[scale=0.95]{}
-\caption{Histograms for dataset 2} %(with distributions is enough)
+    % histograms numeric    
+    \begin{subfigure}[b]{0.35\textwidth}
+        \includegraphics[width=\textwidth]{report_images/cancelled_flights_single_histograms_numeric.png}
+        \label{fig:dataset2_hist_sym_single_1}
+    \end{subfigure}
+    \hfill
+    % histograms symbolic
+    \begin{subfigure}[b]{0.35\textwidth}
+        \includegraphics[width=\textwidth]{report_images/cancelled_flights_histograms_symbolic.png}
+        \label{fig:dataset2_hist_sym_single_2}
+    \end{subfigure}
+
+    \caption{Histograms for dataset 2} %(with distributions is enough)
 \end{figure}
 
 \begin{figure}[H]
@@ -208,8 +217,6 @@
 \end{figure}
 
 \subsection*{\textit{Data Granularity}}
-\ctext[RGB]{190,190,190}{Shall contain all relevant information and charts respecting to the data granularity perspective, such as the impact of different granularities considered for each variable. May present additional taxonomies if needed.  \textbf{Shall not exceed 500 characters.}}
-
 \begin{figure}[H]
     \centering
     % --- Imagem da Esquerda ---
@@ -291,8 +298,6 @@
 \end{figure}
 
 \subsection*{\textit{Data Sparsity}}
-\ctext[RGB]{190,190,190}{Shall contain all relevant information and charts respecting to the data sparsity perspective, such as domain coverage and correlation among variables.  \textbf{Shall not exceed 500 characters.}}
-
 \begin{figure}[H]
 \begin{subfigure}[b]{0.45\textwidth}
         \includegraphics[width=\textwidth]{report_images/traffic_accidents_sparsity_study.png}
@@ -330,11 +335,14 @@
 \section{DATA PREPARATION}
 
 \subsection*{\textit{Variables Encoding}}
-\ctext[RGB]{190,190,190}{Shall contain all relevant information respecting to the transformation of variables. The list of variables under each one of the transformations, shall be presented. If not applied explain the reason for that, based on data characteristics.  \textbf{Shall not exceed 500 characters \textit{for each dataset.}}}
+\ctext[RGB]{190,190,190}{It shall contain all relevant information regarding data preparation. Besides the encoding performed per variable, the
+approaches applied per preparation task shall be clearly described (either here or in the figures below).
+The metrics to maximize shall also be identified and justified, and the final preparation pipeline for each dataset must
+be presented. The order of preparation tasks may be changed and differ for each dataset, but it must be justified.
+Shall not exceed 1000 characters (including spaces).
+}
 
 \subsection*{\textit{Missing Value Imputation}}
-\ctext[RGB]{190,190,190}{Shall contain all relevant information and charts respecting to missing values imputation, such as the choices made and the impact of the different approaches on modelling results. Shall also clearly reveal the approach selected to proceed with the processing. If not applied explain the reason for that, based on data characteristics.  \textbf{Shall not exceed 500 characters.}}
-
 \begin{figure}[H]
 %\centering\includegraphics[scale=0.95]{}
 \caption{Missing values imputation results with different approaches for dataset 1}
@@ -346,8 +354,6 @@
 \end{figure}
 
 \subsection*{\textit{Outliers Treatment}}
-\ctext[RGB]{190,190,190}{Shall contain all relevant information and charts respecting to outliers imputation, such as the choices made and the impact of the different approaches on modelling results. Shall also clearly reveal the approach selected to proceed with the processing. If not applied explain the reason for that, based on data characteristics.  \textbf{Shall not exceed 500 characters.}}
-
 \begin{figure}[H]
 %\centering\includegraphics[scale=0.95]{}
 \caption{Outliers imputation results with different approaches for dataset 1}
@@ -359,8 +365,6 @@
 \end{figure}
 
 \subsection*{\textit{Scaling}}
-\ctext[RGB]{190,190,190}{Shall contain all relevant information and charts respecting to scaling transformation, such as the choices made and the impact of the different approaches on modelling results. Shall also clearly reveal the approach selected to proceed with the processing. If not applied explain the reason for that, based on data characteristics.  \textbf{Shall not exceed 200 characters.}}
-
 \begin{figure}[H]
 %\centering\includegraphics[scale=0.95]{}
 \caption{Scaling results with different approaches for dataset 1}
@@ -372,8 +376,6 @@
 \end{figure}
 
 \subsection*{\textit{Balancing}}
-\ctext[RGB]{190,190,190}{Shall contain all relevant information and charts respecting to balancing transformation, such as the choices made and the impact of the different approaches on modelling results. Shall also clearly reveal the approach selected to proceed with the processing. If not applied explain the reason for that, based on data characteristics.  \textbf{Shall not exceed 500 characters.}}
-
 \begin{figure}[H]
 %\centering\includegraphics[scale=0.95]{}
 \caption{Balancing results with different approaches for dataset 1}
@@ -385,8 +387,6 @@
 \end{figure}
 
 \subsection*{\textit{Feature Selection}}
-\ctext[RGB]{190,190,190}{Shall contain all relevant information and charts respecting to feature selection based on filtering out redundant (based on correlation) and relevant (based on variation) variables. The different choices and their impact on the modelling results shall be presented and explained. Should also clearly reveal the approach selected to proceed with the processing. All explanations shall be based on data characteristics.  \textbf{Shall not exceed 500 characters.}}
-
 \begin{figure}[H]
 %\centering\includegraphics[scale=0.95]{}
 \caption{Feature selection of redundant variables results with different parameters for dataset 1}
@@ -408,8 +408,6 @@
 \end{figure}
 
 \subsection*{\textit{Feature Extraction (optional)}}
-\ctext[RGB]{190,190,190}{Shall contain all relevant information and charts respecting to feature extraction, in particular PCA. The different choices and their impact on the modelling results shall be presented and explained.  \textbf{Shall not exceed 200 characters.}}
-
 \begin{figure}[H]
 %\centering\includegraphics[scale=0.95]{}
 \caption{Principal components analysis and feature extraction results for dataset 1}
@@ -421,8 +419,6 @@
 \end{figure}
 
 \subsection*{\textit{Additional Feature Generation (if done)}}
-\ctext[RGB]{190,190,190}{Shall contain all relevant information and charts respecting to feature generation. The different choices and their impact on the modelling results shall be presented and explained. Shall summarise all variables generated and the formula used to derive them (in a table).  \textbf{Shall not exceed 200 characters.}}
-
 \begin{figure}[H]
 %\centering\includegraphics[scale=0.95]{}
 \caption{Feature generation results for dataset 1}

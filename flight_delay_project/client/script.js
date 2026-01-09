@@ -1,8 +1,13 @@
 const API_URL = "http://localhost:5000/api";
 let selectedBatchFile = null;
 
+// Cache options
+let AIRPORTS_DATA = [];
+let AIRLINES_DATA = [];
+
 document.addEventListener("DOMContentLoaded", async () => {
     await fetchModels();
+    await fetchOptions();
 
     document.getElementById("predict-form").addEventListener("submit", handlePredict);
     document.getElementById("evaluate-form").addEventListener("submit", handleEvaluate);
@@ -10,6 +15,114 @@ document.addEventListener("DOMContentLoaded", async () => {
     setupDragAndDrop();
     document.getElementById("csv-file").addEventListener("change", handleFileSelect);
 });
+
+async function fetchOptions() {
+    try {
+        const response = await fetch(`${API_URL}/form-options`);
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (data.airports) AIRPORTS_DATA = data.airports;
+        if (data.airlines) AIRLINES_DATA = data.airlines;
+
+        // Initialize Searchable Dropdowns
+        setupSearchableDropdown("wrap-origin", "Origin", "list-origin", AIRPORTS_DATA, 'airport');
+        setupSearchableDropdown("wrap-dest", "Dest", "list-dest", AIRPORTS_DATA, 'airport');
+        setupSearchableDropdown("wrap-marketing", "Marketing_Airline_Network", "list-marketing", AIRLINES_DATA, 'airline');
+        setupSearchableDropdown("wrap-operating", "Operating_Airline", "list-operating", AIRLINES_DATA, 'airline');
+
+    } catch (e) {
+        console.warn("Could not fetch form options", e);
+    }
+}
+
+function setupSearchableDropdown(wrapperId, inputId, listId, data, type) {
+    const wrapper = document.getElementById(wrapperId);
+    const input = document.getElementById(inputId);
+    const list = document.getElementById(listId);
+
+    if (!wrapper || !input || !list) return;
+
+    // Helper to render
+    const render = (items) => {
+        list.innerHTML = "";
+        if (items.length === 0) {
+            const li = document.createElement("li");
+            li.className = "custom-option";
+            li.style.color = "var(--text-secondary)";
+            li.textContent = "No matches found";
+            list.appendChild(li);
+            return;
+        }
+
+        // Limit to 50 items for performance
+        const subset = items.slice(0, 50);
+
+        subset.forEach(item => {
+            const li = document.createElement("li");
+            li.className = "custom-option";
+
+            let label = "";
+            let value = "";
+
+            if (type === 'airport') {
+                value = item.code;
+                label = `${item.code} - ${item.city}, ${item.state}`;
+            } else {
+                value = item; // airline code string
+                label = item;
+            }
+
+            li.dataset.value = value;
+            li.textContent = label;
+
+            li.addEventListener("mousedown", (e) => {
+                e.preventDefault(); // Prevent blur
+                input.value = value;
+                wrapper.classList.remove("open");
+            });
+
+            list.appendChild(li);
+        });
+    };
+
+    // Filter Logic
+    const filterData = (query) => {
+        if (!query) return data;
+        const q = query.toLowerCase();
+
+        return data.filter(item => {
+            if (type === 'airport') {
+                return item.code.toLowerCase().includes(q) ||
+                    item.city.toLowerCase().includes(q) ||
+                    item.state.toLowerCase().includes(q);
+            } else {
+                return item.toLowerCase().includes(q);
+            }
+        });
+    };
+
+    // Events
+    input.addEventListener("focus", () => {
+        render(filterData(input.value));
+        wrapper.classList.add("open");
+    });
+
+    input.addEventListener("input", () => {
+        render(filterData(input.value));
+        wrapper.classList.add("open");
+    });
+
+    // Use mousedown on options to prevent blur race condition
+    // But we also need blur to close if clicking outside
+    input.addEventListener("blur", () => {
+        // Delay closing to allow clicks to register
+        setTimeout(() => {
+            wrapper.classList.remove("open");
+        }, 150);
+    });
+}
 
 // Tab Switching Logic
 window.switchTab = function (tabName) {
@@ -73,6 +186,8 @@ async function fetchModels() {
         const wrapper = document.getElementById(wrapperObj.id);
         if (!wrapper) return;
 
+        const isBatch = (wrapperObj.id === 'wrapper-batch');
+
         const optionsContainer = wrapper.querySelector('.custom-options');
         const hiddenInput = document.getElementById(wrapperObj.inputId);
         const triggerText = wrapper.querySelector('.trigger-text');
@@ -90,19 +205,48 @@ async function fetchModels() {
             li.addEventListener('click', (e) => {
                 e.stopPropagation(); // prevent bubbling
 
-                // Update State
-                hiddenInput.value = model.id;
-                // Update Trigger Text
-                triggerText.textContent = model.name;
-                triggerText.style.color = 'var(--text-primary)';
+                if (isBatch) {
+                    // MULTI SELECT LOGIC
+                    li.classList.toggle('selected');
 
-                // Update UI Selection state
-                wrapper.querySelectorAll('.custom-option').forEach(opt => opt.classList.remove('selected'));
-                li.classList.add('selected');
+                    // Collect all selected
+                    const selectedEls = wrapper.querySelectorAll('.custom-option.selected');
+                    const selectedIds = Array.from(selectedEls).map(el => el.dataset.value);
 
-                // Close dropdown
-                wrapper.classList.remove('open');
-                trigger.classList.remove('open');
+                    // Update Input: Comma separated
+                    hiddenInput.value = selectedIds.join(',');
+
+                    // Update Trigger Text
+                    if (selectedIds.length === 0) {
+                        triggerText.textContent = "Select models";
+                        triggerText.style.color = '';
+                    } else if (selectedIds.length === 1) {
+                        const m = models.find(m => m.id === selectedIds[0]);
+                        triggerText.textContent = m ? m.name : selectedIds[0];
+                        triggerText.style.color = 'var(--text-primary)';
+
+                    } else {
+                        // Show names joined by comma
+                        const selectedNames = selectedIds.map(id => {
+                            const m = models.find(mod => mod.id === id);
+                            return m ? m.name : id;
+                        });
+                        triggerText.textContent = selectedNames.join(", ");
+                        triggerText.style.color = 'var(--text-primary)';
+                    }
+                    // Do NOT close dropdown for multi-select
+                } else {
+                    // SINGLE SELECT LOGIC (Standard)
+                    hiddenInput.value = model.id;
+                    triggerText.textContent = model.name;
+                    triggerText.style.color = 'var(--text-primary)';
+
+                    wrapper.querySelectorAll('.custom-option').forEach(opt => opt.classList.remove('selected'));
+                    li.classList.add('selected');
+
+                    wrapper.classList.remove('open');
+                    trigger.classList.remove('open');
+                }
             });
 
             optionsContainer.appendChild(li);
@@ -122,6 +266,35 @@ async function fetchModels() {
             wrapper.classList.toggle('open');
             trigger.classList.toggle('open');
         });
+
+        // ---------------------------------------------------------
+        // AUTO-SELECT DEFAULT (KNN) Logic
+        // ---------------------------------------------------------
+        // Find default model option (KNN) or fallback to first
+        let defaultOption = wrapper.querySelector('.custom-option[data-value="knn"]');
+
+        if (!defaultOption) {
+            // Fallback to first available if KNN not found
+            defaultOption = wrapper.querySelector('.custom-option');
+        }
+
+        if (defaultOption) {
+            // Simulate selection for visual consistency
+            // We can re-use the click logic or duplicate minimal parts.
+            if (isBatch) {
+                // Batch: Just add 'selected' class and update trigger
+                defaultOption.classList.add('selected');
+                hiddenInput.value = defaultOption.dataset.value;
+                triggerText.textContent = defaultOption.textContent;
+                triggerText.style.color = 'var(--text-primary)';
+            } else {
+                // Single: Set value, text, and selected class
+                hiddenInput.value = defaultOption.dataset.value;
+                triggerText.textContent = defaultOption.textContent;
+                triggerText.style.color = 'var(--text-primary)';
+                defaultOption.classList.add('selected');
+            }
+        }
     });
 
     // Global click to close
@@ -296,7 +469,10 @@ async function handleEvaluate(e) {
 
     const formData = new FormData();
     formData.append("file", selectedBatchFile);
-    // Backend evaluates ALL models, but we might want to filter display
+
+    if (modelId) {
+        formData.append("model_id", modelId);
+    }
 
     const resultBox = document.getElementById("result-batch");
 
@@ -315,34 +491,14 @@ async function handleEvaluate(e) {
             throw new Error(resultsList.error);
         }
 
-        // Logic: The backend returns metrics for ALL models. 
-        // The user selected ONE model in the dropdown (modelId).
-        // To preserve the UI feel, let's find that specific model's result.
+        // Logic: The backend returns metrics for ALL models (or selected list).
+        // Display them all.
 
-        let targetResult = null;
-        if (modelId) {
-            targetResult = resultsList.find(r => r.model === modelId);
+        if (resultsList.length === 0) {
+            throw new Error("No results returned.");
         }
 
-        // If not found or no model selected, maybe show the first one or error?
-        // Fallback to first result if available
-        if (!targetResult && resultsList.length > 0) {
-            targetResult = resultsList[0];
-        } else if (!targetResult) {
-            throw new Error("No results returned from evaluation.");
-        }
-
-        // Check for specific model error
-        if (targetResult.error) {
-            throw new Error(targetResult.error);
-        }
-
-        const accuracy = (targetResult.accuracy * 100).toFixed(1);
-        const f1 = (targetResult.f1_score * 100).toFixed(1);
-        const precision = (targetResult.precision * 100).toFixed(1);
-        const recall = (targetResult.recall * 100).toFixed(1);
-
-        const modelDisplayName = targetResult.display_name || targetResult.model; // Use display name if avail
+        let htmlAccumulator = "";
 
         // Helper for conditional coloring
         const getColorClass = (val) => {
@@ -351,41 +507,55 @@ async function handleEvaluate(e) {
             return 'val-low';
         };
 
-        const accClass = getColorClass(targetResult.accuracy);
-        const f1Class = getColorClass(targetResult.f1_score);
-        const precClass = getColorClass(targetResult.precision);
-        const recClass = getColorClass(targetResult.recall);
+        resultsList.forEach(result => {
+            if (result.error) {
+                htmlAccumulator += `<div style="color:var(--danger); padding:1rem; border:1px solid #ccc; margin-bottom:1rem; border-radius:8px;">Error for ${result.model}: ${result.error}</div>`;
+                return;
+            }
 
-        // Modern Horizontal Card
-        const html = `
-            <div class="batch-modern-card">
-                <div class="batch-info-col">
-                    <span class="b-label">Model</span>
-                    <span class="b-model-name">${modelDisplayName}</span>
-                </div>
-                
-                <div class="batch-metrics-row">
-                    <div class="b-metric">
-                        <span class="b-val ${accClass}">${accuracy}%</span>
-                        <span class="b-label">Accuracy</span>
-                    </div>
-                    <div class="b-metric">
-                        <span class="b-val ${precClass}">${precision}%</span>
-                        <span class="b-label">Precision</span>
-                    </div>
-                    <div class="b-metric">
-                        <span class="b-val ${recClass}">${recall}%</span>
-                        <span class="b-label">Recall</span>
-                    </div>
-                    <div class="b-metric">
-                        <span class="b-val ${f1Class}">${f1}%</span>
-                        <span class="b-label">F1-Score</span>
-                    </div>
-                </div>
-            </div>
-        `;
+            const accuracy = (result.accuracy * 100).toFixed(1);
+            const f1 = (result.f1_score * 100).toFixed(1);
+            const precision = (result.precision * 100).toFixed(1);
+            const recall = (result.recall * 100).toFixed(1);
+            const modelDisplayName = result.display_name || result.model;
 
-        resultBox.innerHTML = html;
+            const accClass = getColorClass(result.accuracy);
+            const f1Class = getColorClass(result.f1_score);
+            const precClass = getColorClass(result.precision);
+            const recClass = getColorClass(result.recall);
+
+            htmlAccumulator += `
+                <div class="batch-modern-card" style="margin-bottom: 1rem;">
+                    <div class="batch-info-col">
+                        <span class="b-label">Model</span>
+                        <span class="b-model-name">${modelDisplayName}</span>
+                    </div>
+                    
+                    <div class="batch-metrics-row">
+                        <div class="b-metric">
+                            <span class="b-val ${accClass}">${accuracy}%</span>
+                            <span class="b-label">Accuracy</span>
+                        </div>
+                        <div class="b-metric">
+                            <span class="b-val ${precClass}">${precision}%</span>
+                            <span class="b-label">Precision</span>
+                        </div>
+                        <div class="b-metric">
+                            <span class="b-val ${recClass}">${recall}%</span>
+                            <span class="b-label">Recall</span>
+                        </div>
+                        <div class="b-metric">
+                            <span class="b-val ${f1Class}">${f1}%</span>
+                            <span class="b-label">F1-Score</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        resultBox.innerHTML = htmlAccumulator;
+
+
         resultBox.classList.add('visible');
 
     } catch (error) {

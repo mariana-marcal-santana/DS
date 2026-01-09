@@ -2,25 +2,25 @@ import os
 import glob
 import joblib
 import pandas as pd
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
-# Critical Import: Required for unpickling the pipeline custom class
 from pipeline.utils import FlightFeatureEngineer
 
 app = Flask(__name__)
-# Enable CORS so the frontend (port 5500/8080) can communicate with this server (port 5000)
 CORS(app)
 
 # --- Configuration ---
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_DIR = os.path.join(BASE_DIR, "prediction_objects")
-PIPELINE_PATH = os.path.join(BASE_DIR, "pipeline", "pipeline.joblib")
+MODEL_DIR = os.path.join(BASE_DIR, "models")
+PIPELINE_PATH = os.path.join(MODEL_DIR, "pipeline.joblib")
 
 # Global Stores
 LOADED_MODELS = {} # Dictionary to store model objects: { "dt": model }
 MODEL_METADATA = [] # List for the frontend: [ {"id": "dt", "name": "Decision Trees"}, ... ]
+FORM_OPTIONS = {} # Store airports and airlines
 PIPELINE = None
+DEFAULT_MODEL_ID = "knn" # Default model if none selected
 
 # Specific Model Name Mapping as requested
 NAME_MAPPING = {
@@ -28,8 +28,8 @@ NAME_MAPPING = {
     "gb": "Gradient Boosting",
     "knn": "KNN",
     "lr": "Logistic Regression",
-    "mlp": "Multi-layer perceptron",
-    "nb": "naive bayes",
+    "mlp": "Multi-layer perceptron",    
+    "nb": "Naive Bayes",
     "rf": "Random Forests"
 }
 
@@ -45,7 +45,6 @@ def load_startup_artifacts():
     # 1. Load Pipeline
     if not os.path.exists(PIPELINE_PATH):
         print(f"CRITICAL WARNING: Pipeline file not found at {os.path.abspath(PIPELINE_PATH)}")
-        # We continue, but predictions will fail.
     else:
         try:
             PIPELINE = joblib.load(PIPELINE_PATH)
@@ -101,11 +100,26 @@ def load_startup_artifacts():
     MODEL_METADATA.sort(key=lambda x: x["name"])
     
     print(f"--- Startup Complete. {len(LOADED_MODELS)} models loaded. ---")
-    print(f"DEBUG: Final Loaded Model Keys: {list(LOADED_MODELS.keys())}")
+    
+    # 3. Load Form Options (Airports/Airlines)
+    global FORM_OPTIONS
+    options_path = os.path.join(BASE_DIR, "..", "airports.txt")
+    if os.path.exists(options_path):
+        try:
+            with open(options_path, 'r', encoding='utf-8') as f:
+                import json
+                FORM_OPTIONS = json.load(f)
+            print(f"SUCCESS: Loaded Form Options from airports.txt")
+        except Exception as e:
+            print(f"ERROR: Failed to load airports.txt: {e}")
+    else:
+        print(f"WARNING: airports.txt not found at {options_path}")
+
     return True
 
 # Initialize data loading immediately when this file is imported/run
 initialization_success = load_startup_artifacts()
+
 
 
 # --- API Endpoints ---
@@ -116,6 +130,13 @@ def list_models():
     Endpoint for Frontend to fetch the list of available models.
     """
     return jsonify(MODEL_METADATA)
+
+@app.route('/api/form-options', methods=['GET'])
+def get_form_options():
+    """
+    Endpoint for Frontend to fetch airports and airlines lists.
+    """
+    return jsonify(FORM_OPTIONS)
 
 
 @app.route('/api/predict-single', methods=['POST'])
@@ -132,8 +153,12 @@ def predict_single():
         model_name = req_data.get("model_name")
         instance_data = req_data.get("data")
         
-        if not model_name or not instance_data:
-            return jsonify({"error": "Missing 'model_name' or 'data'"}), 400
+        # Use Default if missing
+        if not model_name or model_name.strip() == "":
+            model_name = DEFAULT_MODEL_ID
+        
+        if not instance_data:
+            return jsonify({"error": "Missing 'data'"}), 400
             
         if model_name not in LOADED_MODELS:
             return jsonify({"error": f"Model '{model_name}' not found."}), 404
@@ -182,14 +207,46 @@ def evaluate_models():
         if file.filename.endswith('.json'):
             df = pd.read_json(file)
         else:
-            df = pd.read_csv(file)
-            
+            # Robust CSV Reading (handle ; vs ,)
+            try:
+                # Try sniffing
+                start_pos = file.tell()
+                first_line = file.readline().decode('utf-8')
+                file.seek(start_pos) # Reset
+                
+                if ';' in first_line and ',' not in first_line:
+                    sep = ';'
+                elif ',' in first_line:
+                     sep = ','
+                else:
+                     sep = None # Let python engine guess
+
+                df = pd.read_csv(file, sep=sep, engine='python' if sep is None else 'c')
+                
+                # Validation: If we only got 1 column, something is wrong
+                if len(df.columns) == 1:
+                     # Try again with semicolon if we used comma/default
+                     file.seek(start_pos)
+                     df_retry = pd.read_csv(file, sep=';')
+                     if len(df_retry.columns) > 1:
+                         df = df_retry
+            except Exception:
+                 # Fallback
+                 file.seek(0)
+                 df = pd.read_csv(file)
+
+        # 1.1 Data Cleaning
+        # Remove whitespace from columns to avoid 'Origin ' errors
+        df.columns = df.columns.str.strip()
+        
         # 2. Find Target Column (Smart Defaulting)
-        target_col = "Delay"
+        target_col = "Cancelled" # Default preference
         lower_cols = [c.lower() for c in df.columns]
-        if "delay" in lower_cols: target_col = df.columns[lower_cols.index("delay")]
-        elif "target" in lower_cols: target_col = df.columns[lower_cols.index("target")]
-        else: target_col = df.columns[-1]
+        
+        if "cancelled" in lower_cols: 
+            target_col = df.columns[lower_cols.index("cancelled")]
+        else: 
+            target_col = df.columns[-1]
 
         if target_col not in df.columns:
             return jsonify({"error": f"Target column '{target_col}' not found"}), 400
@@ -202,7 +259,27 @@ def evaluate_models():
         
         # 4. Evaluate Models
         results = []
-        for model_id, model in LOADED_MODELS.items():
+        
+        # Determine which models to run
+        requested_models_str = request.form.get('model_id')
+        if requested_models_str and requested_models_str.strip():
+            # Split comma-separated string: "dt,rf" -> ["dt", "rf"]
+            models_to_run = [m.strip() for m in requested_models_str.split(',') if m.strip()]
+        else:
+            # Default: Run the Configured Default Model
+            if DEFAULT_MODEL_ID and DEFAULT_MODEL_ID in LOADED_MODELS:
+                models_to_run = [DEFAULT_MODEL_ID]
+            else:
+                 # Fallback (First available)
+                 models_to_run = list(LOADED_MODELS.keys())
+
+        # Validate and run
+        for model_id in models_to_run:
+            if model_id not in LOADED_MODELS:
+                results.append({"model": model_id, "error": "Model not found on server."})
+                continue
+                
+            model = LOADED_MODELS[model_id]
             d_name = NAME_MAPPING.get(model_id, model_id)
             try:
                 pred = model.predict(X_tf)
@@ -220,12 +297,25 @@ def evaluate_models():
                     "recall": round(rec, 4)
                 })
             except Exception as e:
+                print(f"ERROR: Failed to evaluate model '{model_id}': {e}")
                 results.append({"model": model_id, "error": str(e)})
         
         return jsonify(results)
 
     except Exception as e:
         return jsonify({"error": f"Evaluation Error: {str(e)}"}), 500
+
+# --- UI Serving ---
+CLIENT_DIR = os.path.abspath(os.path.join(BASE_DIR, "../client"))
+print(f"DEBUG: Serving Client from: {CLIENT_DIR}", flush=True)
+
+@app.route('/')
+def serve_index():
+    return send_from_directory(CLIENT_DIR, 'index.html')
+
+@app.route('/<path:path>')
+def serve_static(path):
+    return send_from_directory(CLIENT_DIR, path)
 
 if __name__ == '__main__':
     print("Starting Flask server...")

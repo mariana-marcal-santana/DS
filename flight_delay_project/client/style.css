@@ -320,7 +320,8 @@ select {
     margin: 0;
 }
 
-.custom-select-wrapper.open .custom-options {
+.custom-select-wrapper.open .custom-options,
+.searchable-wrapper.open .custom-options {
     opacity: 1;
     visibility: visible;
     pointer-events: all;

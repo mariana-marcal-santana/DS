@@ -1,0 +1,1902 @@
+{
+    "airports": [
+        {
+            "code": "ABE",
+            "city": "Allentown/Bethlehem/Easton, PA",
+            "state": "PA"
+        },
+        {
+            "code": "ABI",
+            "city": "Abilene, TX",
+            "state": "TX"
+        },
+        {
+            "code": "ABQ",
+            "city": "Albuquerque, NM",
+            "state": "NM"
+        },
+        {
+            "code": "ABR",
+            "city": "Aberdeen, SD",
+            "state": "SD"
+        },
+        {
+            "code": "ABY",
+            "city": "Albany, GA",
+            "state": "GA"
+        },
+        {
+            "code": "ACK",
+            "city": "Nantucket, MA",
+            "state": "MA"
+        },
+        {
+            "code": "ACT",
+            "city": "Waco, TX",
+            "state": "TX"
+        },
+        {
+            "code": "ACV",
+            "city": "Arcata/Eureka, CA",
+            "state": "CA"
+        },
+        {
+            "code": "ACY",
+            "city": "Atlantic City, NJ",
+            "state": "NJ"
+        },
+        {
+            "code": "ADK",
+            "city": "Adak Island, AK",
+            "state": "AK"
+        },
+        {
+            "code": "ADQ",
+            "city": "Kodiak, AK",
+            "state": "AK"
+        },
+        {
+            "code": "AEX",
+            "city": "Alexandria, LA",
+            "state": "LA"
+        },
+        {
+            "code": "AGS",
+            "city": "Augusta, GA",
+            "state": "GA"
+        },
+        {
+            "code": "AKN",
+            "city": "King Salmon, AK",
+            "state": "AK"
+        },
+        {
+            "code": "ALB",
+            "city": "Albany, NY",
+            "state": "NY"
+        },
+        {
+            "code": "ALO",
+            "city": "Waterloo, IA",
+            "state": "IA"
+        },
+        {
+            "code": "ALS",
+            "city": "Alamosa, CO",
+            "state": "CO"
+        },
+        {
+            "code": "ALW",
+            "city": "Walla Walla, WA",
+            "state": "WA"
+        },
+        {
+            "code": "AMA",
+            "city": "Amarillo, TX",
+            "state": "TX"
+        },
+        {
+            "code": "ANC",
+            "city": "Anchorage, AK",
+            "state": "AK"
+        },
+        {
+            "code": "APN",
+            "city": "Alpena, MI",
+            "state": "MI"
+        },
+        {
+            "code": "ART",
+            "city": "Watertown, NY",
+            "state": "NY"
+        },
+        {
+            "code": "ASE",
+            "city": "Aspen, CO",
+            "state": "CO"
+        },
+        {
+            "code": "ATL",
+            "city": "Atlanta, GA",
+            "state": "GA"
+        },
+        {
+            "code": "ATW",
+            "city": "Appleton, WI",
+            "state": "WI"
+        },
+        {
+            "code": "ATY",
+            "city": "Watertown, SD",
+            "state": "SD"
+        },
+        {
+            "code": "AUS",
+            "city": "Austin, TX",
+            "state": "TX"
+        },
+        {
+            "code": "AVL",
+            "city": "Asheville, NC",
+            "state": "NC"
+        },
+        {
+            "code": "AVP",
+            "city": "Scranton/Wilkes-Barre, PA",
+            "state": "PA"
+        },
+        {
+            "code": "AZA",
+            "city": "Phoenix, AZ",
+            "state": "AZ"
+        },
+        {
+            "code": "AZO",
+            "city": "Kalamazoo, MI",
+            "state": "MI"
+        },
+        {
+            "code": "BDL",
+            "city": "Hartford, CT",
+            "state": "CT"
+        },
+        {
+            "code": "BET",
+            "city": "Bethel, AK",
+            "state": "AK"
+        },
+        {
+            "code": "BFF",
+            "city": "Scottsbluff, NE",
+            "state": "NE"
+        },
+        {
+            "code": "BFL",
+            "city": "Bakersfield, CA",
+            "state": "CA"
+        },
+        {
+            "code": "BGM",
+            "city": "Binghamton, NY",
+            "state": "NY"
+        },
+        {
+            "code": "BGR",
+            "city": "Bangor, ME",
+            "state": "ME"
+        },
+        {
+            "code": "BHM",
+            "city": "Birmingham, AL",
+            "state": "AL"
+        },
+        {
+            "code": "BIH",
+            "city": "Bishop, CA",
+            "state": "CA"
+        },
+        {
+            "code": "BIL",
+            "city": "Billings, MT",
+            "state": "MT"
+        },
+        {
+            "code": "BIS",
+            "city": "Bismarck/Mandan, ND",
+            "state": "ND"
+        },
+        {
+            "code": "BJI",
+            "city": "Bemidji, MN",
+            "state": "MN"
+        },
+        {
+            "code": "BKG",
+            "city": "Branson, MO",
+            "state": "MO"
+        },
+        {
+            "code": "BLI",
+            "city": "Bellingham, WA",
+            "state": "WA"
+        },
+        {
+            "code": "BLV",
+            "city": "Belleville, IL",
+            "state": "IL"
+        },
+        {
+            "code": "BMI",
+            "city": "Bloomington/Normal, IL",
+            "state": "IL"
+        },
+        {
+            "code": "BNA",
+            "city": "Nashville, TN",
+            "state": "TN"
+        },
+        {
+            "code": "BOI",
+            "city": "Boise, ID",
+            "state": "ID"
+        },
+        {
+            "code": "BOS",
+            "city": "Boston, MA",
+            "state": "MA"
+        },
+        {
+            "code": "BPT",
+            "city": "Beaumont/Port Arthur, TX",
+            "state": "TX"
+        },
+        {
+            "code": "BQK",
+            "city": "Brunswick, GA",
+            "state": "GA"
+        },
+        {
+            "code": "BQN",
+            "city": "Aguadilla, PR",
+            "state": "PR"
+        },
+        {
+            "code": "BRD",
+            "city": "Brainerd, MN",
+            "state": "MN"
+        },
+        {
+            "code": "BRO",
+            "city": "Brownsville, TX",
+            "state": "TX"
+        },
+        {
+            "code": "BRW",
+            "city": "Barrow, AK",
+            "state": "AK"
+        },
+        {
+            "code": "BTM",
+            "city": "Butte, MT",
+            "state": "MT"
+        },
+        {
+            "code": "BTR",
+            "city": "Baton Rouge, LA",
+            "state": "LA"
+        },
+        {
+            "code": "BTV",
+            "city": "Burlington, VT",
+            "state": "VT"
+        },
+        {
+            "code": "BUF",
+            "city": "Buffalo, NY",
+            "state": "NY"
+        },
+        {
+            "code": "BUR",
+            "city": "Burbank, CA",
+            "state": "CA"
+        },
+        {
+            "code": "BWI",
+            "city": "Baltimore, MD",
+            "state": "MD"
+        },
+        {
+            "code": "BZN",
+            "city": "Bozeman, MT",
+            "state": "MT"
+        },
+        {
+            "code": "CAE",
+            "city": "Columbia, SC",
+            "state": "SC"
+        },
+        {
+            "code": "CAK",
+            "city": "Akron, OH",
+            "state": "OH"
+        },
+        {
+            "code": "CDC",
+            "city": "Cedar City, UT",
+            "state": "UT"
+        },
+        {
+            "code": "CDV",
+            "city": "Cordova, AK",
+            "state": "AK"
+        },
+        {
+            "code": "CGI",
+            "city": "Cape Girardeau, MO",
+            "state": "MO"
+        },
+        {
+            "code": "CHA",
+            "city": "Chattanooga, TN",
+            "state": "TN"
+        },
+        {
+            "code": "CHO",
+            "city": "Charlottesville, VA",
+            "state": "VA"
+        },
+        {
+            "code": "CHS",
+            "city": "Charleston, SC",
+            "state": "SC"
+        },
+        {
+            "code": "CID",
+            "city": "Cedar Rapids/Iowa City, IA",
+            "state": "IA"
+        },
+        {
+            "code": "CIU",
+            "city": "Sault Ste. Marie, MI",
+            "state": "MI"
+        },
+        {
+            "code": "CKB",
+            "city": "Clarksburg/Fairmont, WV",
+            "state": "WV"
+        },
+        {
+            "code": "CLE",
+            "city": "Cleveland, OH",
+            "state": "OH"
+        },
+        {
+            "code": "CLL",
+            "city": "College Station/Bryan, TX",
+            "state": "TX"
+        },
+        {
+            "code": "CLT",
+            "city": "Charlotte, NC",
+            "state": "NC"
+        },
+        {
+            "code": "CMH",
+            "city": "Columbus, OH",
+            "state": "OH"
+        },
+        {
+            "code": "CMI",
+            "city": "Champaign/Urbana, IL",
+            "state": "IL"
+        },
+        {
+            "code": "CMX",
+            "city": "Hancock/Houghton, MI",
+            "state": "MI"
+        },
+        {
+            "code": "CNY",
+            "city": "Moab, UT",
+            "state": "UT"
+        },
+        {
+            "code": "COD",
+            "city": "Cody, WY",
+            "state": "WY"
+        },
+        {
+            "code": "COS",
+            "city": "Colorado Springs, CO",
+            "state": "CO"
+        },
+        {
+            "code": "COU",
+            "city": "Columbia, MO",
+            "state": "MO"
+        },
+        {
+            "code": "CPR",
+            "city": "Casper, WY",
+            "state": "WY"
+        },
+        {
+            "code": "CRP",
+            "city": "Corpus Christi, TX",
+            "state": "TX"
+        },
+        {
+            "code": "CRW",
+            "city": "Charleston/Dunbar, WV",
+            "state": "WV"
+        },
+        {
+            "code": "CSG",
+            "city": "Columbus, GA",
+            "state": "GA"
+        },
+        {
+            "code": "CVG",
+            "city": "Cincinnati, OH",
+            "state": "KY"
+        },
+        {
+            "code": "CWA",
+            "city": "Mosinee, WI",
+            "state": "WI"
+        },
+        {
+            "code": "CYS",
+            "city": "Cheyenne, WY",
+            "state": "WY"
+        },
+        {
+            "code": "DAB",
+            "city": "Daytona Beach, FL",
+            "state": "FL"
+        },
+        {
+            "code": "DAL",
+            "city": "Dallas, TX",
+            "state": "TX"
+        },
+        {
+            "code": "DAY",
+            "city": "Dayton, OH",
+            "state": "OH"
+        },
+        {
+            "code": "DBQ",
+            "city": "Dubuque, IA",
+            "state": "IA"
+        },
+        {
+            "code": "DCA",
+            "city": "Washington, DC",
+            "state": "VA"
+        },
+        {
+            "code": "DDC",
+            "city": "Dodge City, KS",
+            "state": "KS"
+        },
+        {
+            "code": "DEC",
+            "city": "Decatur, IL",
+            "state": "IL"
+        },
+        {
+            "code": "DEN",
+            "city": "Denver, CO",
+            "state": "CO"
+        },
+        {
+            "code": "DFW",
+            "city": "Dallas/Fort Worth, TX",
+            "state": "TX"
+        },
+        {
+            "code": "DHN",
+            "city": "Dothan, AL",
+            "state": "AL"
+        },
+        {
+            "code": "DIK",
+            "city": "Dickinson, ND",
+            "state": "ND"
+        },
+        {
+            "code": "DLG",
+            "city": "Dillingham, AK",
+            "state": "AK"
+        },
+        {
+            "code": "DLH",
+            "city": "Duluth, MN",
+            "state": "MN"
+        },
+        {
+            "code": "DRO",
+            "city": "Durango, CO",
+            "state": "CO"
+        },
+        {
+            "code": "DRT",
+            "city": "Del Rio, TX",
+            "state": "TX"
+        },
+        {
+            "code": "DSM",
+            "city": "Des Moines, IA",
+            "state": "IA"
+        },
+        {
+            "code": "DTW",
+            "city": "Detroit, MI",
+            "state": "MI"
+        },
+        {
+            "code": "DVL",
+            "city": "Devils Lake, ND",
+            "state": "ND"
+        },
+        {
+            "code": "EAR",
+            "city": "Kearney, NE",
+            "state": "NE"
+        },
+        {
+            "code": "EAT",
+            "city": "Wenatchee, WA",
+            "state": "WA"
+        },
+        {
+            "code": "EAU",
+            "city": "Eau Claire, WI",
+            "state": "WI"
+        },
+        {
+            "code": "ECP",
+            "city": "Panama City, FL",
+            "state": "FL"
+        },
+        {
+            "code": "EGE",
+            "city": "Eagle, CO",
+            "state": "CO"
+        },
+        {
+            "code": "EKO",
+            "city": "Elko, NV",
+            "state": "NV"
+        },
+        {
+            "code": "ELM",
+            "city": "Elmira/Corning, NY",
+            "state": "NY"
+        },
+        {
+            "code": "ELP",
+            "city": "El Paso, TX",
+            "state": "TX"
+        },
+        {
+            "code": "ERI",
+            "city": "Erie, PA",
+            "state": "PA"
+        },
+        {
+            "code": "ESC",
+            "city": "Escanaba, MI",
+            "state": "MI"
+        },
+        {
+            "code": "EUG",
+            "city": "Eugene, OR",
+            "state": "OR"
+        },
+        {
+            "code": "EVV",
+            "city": "Evansville, IN",
+            "state": "IN"
+        },
+        {
+            "code": "EWN",
+            "city": "New Bern/Morehead/Beaufort, NC",
+            "state": "NC"
+        },
+        {
+            "code": "EWR",
+            "city": "Newark, NJ",
+            "state": "NJ"
+        },
+        {
+            "code": "EYW",
+            "city": "Key West, FL",
+            "state": "FL"
+        },
+        {
+            "code": "FAI",
+            "city": "Fairbanks, AK",
+            "state": "AK"
+        },
+        {
+            "code": "FAR",
+            "city": "Fargo, ND",
+            "state": "ND"
+        },
+        {
+            "code": "FAT",
+            "city": "Fresno, CA",
+            "state": "CA"
+        },
+        {
+            "code": "FAY",
+            "city": "Fayetteville, NC",
+            "state": "NC"
+        },
+        {
+            "code": "FCA",
+            "city": "Kalispell, MT",
+            "state": "MT"
+        },
+        {
+            "code": "FLG",
+            "city": "Flagstaff, AZ",
+            "state": "AZ"
+        },
+        {
+            "code": "FLL",
+            "city": "Fort Lauderdale, FL",
+            "state": "FL"
+        },
+        {
+            "code": "FLO",
+            "city": "Florence, SC",
+            "state": "SC"
+        },
+        {
+            "code": "FNT",
+            "city": "Flint, MI",
+            "state": "MI"
+        },
+        {
+            "code": "FOD",
+            "city": "Fort Dodge, IA",
+            "state": "IA"
+        },
+        {
+            "code": "FSD",
+            "city": "Sioux Falls, SD",
+            "state": "SD"
+        },
+        {
+            "code": "FSM",
+            "city": "Fort Smith, AR",
+            "state": "AR"
+        },
+        {
+            "code": "FWA",
+            "city": "Fort Wayne, IN",
+            "state": "IN"
+        },
+        {
+            "code": "GCC",
+            "city": "Gillette, WY",
+            "state": "WY"
+        },
+        {
+            "code": "GCK",
+            "city": "Garden City, KS",
+            "state": "KS"
+        },
+        {
+            "code": "GEG",
+            "city": "Spokane, WA",
+            "state": "WA"
+        },
+        {
+            "code": "GFK",
+            "city": "Grand Forks, ND",
+            "state": "ND"
+        },
+        {
+            "code": "GGG",
+            "city": "Longview, TX",
+            "state": "TX"
+        },
+        {
+            "code": "GJT",
+            "city": "Grand Junction, CO",
+            "state": "CO"
+        },
+        {
+            "code": "GNV",
+            "city": "Gainesville, FL",
+            "state": "FL"
+        },
+        {
+            "code": "GPT",
+            "city": "Gulfport/Biloxi, MS",
+            "state": "MS"
+        },
+        {
+            "code": "GRB",
+            "city": "Green Bay, WI",
+            "state": "WI"
+        },
+        {
+            "code": "GRI",
+            "city": "Grand Island, NE",
+            "state": "NE"
+        },
+        {
+            "code": "GRK",
+            "city": "Killeen, TX",
+            "state": "TX"
+        },
+        {
+            "code": "GRR",
+            "city": "Grand Rapids, MI",
+            "state": "MI"
+        },
+        {
+            "code": "GSO",
+            "city": "Greensboro/High Point, NC",
+            "state": "NC"
+        },
+        {
+            "code": "GSP",
+            "city": "Greer, SC",
+            "state": "SC"
+        },
+        {
+            "code": "GST",
+            "city": "Gustavus, AK",
+            "state": "AK"
+        },
+        {
+            "code": "GTF",
+            "city": "Great Falls, MT",
+            "state": "MT"
+        },
+        {
+            "code": "GTR",
+            "city": "Columbus, MS",
+            "state": "MS"
+        },
+        {
+            "code": "GUC",
+            "city": "Gunnison, CO",
+            "state": "CO"
+        },
+        {
+            "code": "GUM",
+            "city": "Guam, TT",
+            "state": "TT"
+        },
+        {
+            "code": "HDN",
+            "city": "Hayden, CO",
+            "state": "CO"
+        },
+        {
+            "code": "HGR",
+            "city": "Hagerstown, MD",
+            "state": "MD"
+        },
+        {
+            "code": "HHH",
+            "city": "Hilton Head, SC",
+            "state": "SC"
+        },
+        {
+            "code": "HIB",
+            "city": "Hibbing, MN",
+            "state": "MN"
+        },
+        {
+            "code": "HLN",
+            "city": "Helena, MT",
+            "state": "MT"
+        },
+        {
+            "code": "HNL",
+            "city": "Honolulu, HI",
+            "state": "HI"
+        },
+        {
+            "code": "HOB",
+            "city": "Hobbs, NM",
+            "state": "NM"
+        },
+        {
+            "code": "HOU",
+            "city": "Houston, TX",
+            "state": "TX"
+        },
+        {
+            "code": "HPN",
+            "city": "White Plains, NY",
+            "state": "NY"
+        },
+        {
+            "code": "HRL",
+            "city": "Harlingen/San Benito, TX",
+            "state": "TX"
+        },
+        {
+            "code": "HSV",
+            "city": "Huntsville, AL",
+            "state": "AL"
+        },
+        {
+            "code": "HTS",
+            "city": "Ashland, WV",
+            "state": "WV"
+        },
+        {
+            "code": "HYA",
+            "city": "Hyannis, MA",
+            "state": "MA"
+        },
+        {
+            "code": "HYS",
+            "city": "Hays, KS",
+            "state": "KS"
+        },
+        {
+            "code": "IAD",
+            "city": "Washington, DC",
+            "state": "VA"
+        },
+        {
+            "code": "IAG",
+            "city": "Niagara Falls, NY",
+            "state": "NY"
+        },
+        {
+            "code": "IAH",
+            "city": "Houston, TX",
+            "state": "TX"
+        },
+        {
+            "code": "ICT",
+            "city": "Wichita, KS",
+            "state": "KS"
+        },
+        {
+            "code": "IDA",
+            "city": "Idaho Falls, ID",
+            "state": "ID"
+        },
+        {
+            "code": "ILG",
+            "city": "Wilmington, DE",
+            "state": "DE"
+        },
+        {
+            "code": "ILM",
+            "city": "Wilmington, NC",
+            "state": "NC"
+        },
+        {
+            "code": "IMT",
+            "city": "Iron Mountain/Kingsfd, MI",
+            "state": "MI"
+        },
+        {
+            "code": "IND",
+            "city": "Indianapolis, IN",
+            "state": "IN"
+        },
+        {
+            "code": "INL",
+            "city": "International Falls, MN",
+            "state": "MN"
+        },
+        {
+            "code": "ISP",
+            "city": "Islip, NY",
+            "state": "NY"
+        },
+        {
+            "code": "ITH",
+            "city": "Ithaca/Cortland, NY",
+            "state": "NY"
+        },
+        {
+            "code": "ITO",
+            "city": "Hilo, HI",
+            "state": "HI"
+        },
+        {
+            "code": "JAC",
+            "city": "Jackson, WY",
+            "state": "WY"
+        },
+        {
+            "code": "JAN",
+            "city": "Jackson/Vicksburg, MS",
+            "state": "MS"
+        },
+        {
+            "code": "JAX",
+            "city": "Jacksonville, FL",
+            "state": "FL"
+        },
+        {
+            "code": "JFK",
+            "city": "New York, NY",
+            "state": "NY"
+        },
+        {
+            "code": "JLN",
+            "city": "Joplin, MO",
+            "state": "MO"
+        },
+        {
+            "code": "JMS",
+            "city": "Jamestown, ND",
+            "state": "ND"
+        },
+        {
+            "code": "JNU",
+            "city": "Juneau, AK",
+            "state": "AK"
+        },
+        {
+            "code": "JST",
+            "city": "Johnstown, PA",
+            "state": "PA"
+        },
+        {
+            "code": "KOA",
+            "city": "Kona, HI",
+            "state": "HI"
+        },
+        {
+            "code": "KTN",
+            "city": "Ketchikan, AK",
+            "state": "AK"
+        },
+        {
+            "code": "LAN",
+            "city": "Lansing, MI",
+            "state": "MI"
+        },
+        {
+            "code": "LAR",
+            "city": "Laramie, WY",
+            "state": "WY"
+        },
+        {
+            "code": "LAS",
+            "city": "Las Vegas, NV",
+            "state": "NV"
+        },
+        {
+            "code": "LAW",
+            "city": "Lawton/Fort Sill, OK",
+            "state": "OK"
+        },
+        {
+            "code": "LAX",
+            "city": "Los Angeles, CA",
+            "state": "CA"
+        },
+        {
+            "code": "LBB",
+            "city": "Lubbock, TX",
+            "state": "TX"
+        },
+        {
+            "code": "LBE",
+            "city": "Latrobe, PA",
+            "state": "PA"
+        },
+        {
+            "code": "LBF",
+            "city": "North Platte, NE",
+            "state": "NE"
+        },
+        {
+            "code": "LBL",
+            "city": "Liberal, KS",
+            "state": "KS"
+        },
+        {
+            "code": "LCH",
+            "city": "Lake Charles, LA",
+            "state": "LA"
+        },
+        {
+            "code": "LCK",
+            "city": "Columbus, OH",
+            "state": "OH"
+        },
+        {
+            "code": "LEX",
+            "city": "Lexington, KY",
+            "state": "KY"
+        },
+        {
+            "code": "LFT",
+            "city": "Lafayette, LA",
+            "state": "LA"
+        },
+        {
+            "code": "LGA",
+            "city": "New York, NY",
+            "state": "NY"
+        },
+        {
+            "code": "LGB",
+            "city": "Long Beach, CA",
+            "state": "CA"
+        },
+        {
+            "code": "LIH",
+            "city": "Lihue, HI",
+            "state": "HI"
+        },
+        {
+            "code": "LIT",
+            "city": "Little Rock, AR",
+            "state": "AR"
+        },
+        {
+            "code": "LNK",
+            "city": "Lincoln, NE",
+            "state": "NE"
+        },
+        {
+            "code": "LRD",
+            "city": "Laredo, TX",
+            "state": "TX"
+        },
+        {
+            "code": "LSE",
+            "city": "La Crosse, WI",
+            "state": "WI"
+        },
+        {
+            "code": "LWB",
+            "city": "Lewisburg, WV",
+            "state": "WV"
+        },
+        {
+            "code": "LWS",
+            "city": "Lewiston, ID",
+            "state": "ID"
+        },
+        {
+            "code": "LYH",
+            "city": "Lynchburg, VA",
+            "state": "VA"
+        },
+        {
+            "code": "MAF",
+            "city": "Midland/Odessa, TX",
+            "state": "TX"
+        },
+        {
+            "code": "MBS",
+            "city": "Saginaw/Bay City/Midland, MI",
+            "state": "MI"
+        },
+        {
+            "code": "MCI",
+            "city": "Kansas City, MO",
+            "state": "MO"
+        },
+        {
+            "code": "MCO",
+            "city": "Orlando, FL",
+            "state": "FL"
+        },
+        {
+            "code": "MCW",
+            "city": "Mason City, IA",
+            "state": "IA"
+        },
+        {
+            "code": "MDT",
+            "city": "Harrisburg, PA",
+            "state": "PA"
+        },
+        {
+            "code": "MDW",
+            "city": "Chicago, IL",
+            "state": "IL"
+        },
+        {
+            "code": "MEI",
+            "city": "Meridian, MS",
+            "state": "MS"
+        },
+        {
+            "code": "MEM",
+            "city": "Memphis, TN",
+            "state": "TN"
+        },
+        {
+            "code": "MFE",
+            "city": "Mission/McAllen/Edinburg, TX",
+            "state": "TX"
+        },
+        {
+            "code": "MFR",
+            "city": "Medford, OR",
+            "state": "OR"
+        },
+        {
+            "code": "MGM",
+            "city": "Montgomery, AL",
+            "state": "AL"
+        },
+        {
+            "code": "MHK",
+            "city": "Manhattan/Ft. Riley, KS",
+            "state": "KS"
+        },
+        {
+            "code": "MHT",
+            "city": "Manchester, NH",
+            "state": "NH"
+        },
+        {
+            "code": "MIA",
+            "city": "Miami, FL",
+            "state": "FL"
+        },
+        {
+            "code": "MKE",
+            "city": "Milwaukee, WI",
+            "state": "WI"
+        },
+        {
+            "code": "MKG",
+            "city": "Muskegon, MI",
+            "state": "MI"
+        },
+        {
+            "code": "MLB",
+            "city": "Melbourne, FL",
+            "state": "FL"
+        },
+        {
+            "code": "MLI",
+            "city": "Moline, IL",
+            "state": "IL"
+        },
+        {
+            "code": "MLU",
+            "city": "Monroe, LA",
+            "state": "LA"
+        },
+        {
+            "code": "MOB",
+            "city": "Mobile, AL",
+            "state": "AL"
+        },
+        {
+            "code": "MOT",
+            "city": "Minot, ND",
+            "state": "ND"
+        },
+        {
+            "code": "MQT",
+            "city": "Marquette, MI",
+            "state": "MI"
+        },
+        {
+            "code": "MRY",
+            "city": "Monterey, CA",
+            "state": "CA"
+        },
+        {
+            "code": "MSN",
+            "city": "Madison, WI",
+            "state": "WI"
+        },
+        {
+            "code": "MSO",
+            "city": "Missoula, MT",
+            "state": "MT"
+        },
+        {
+            "code": "MSP",
+            "city": "Minneapolis, MN",
+            "state": "MN"
+        },
+        {
+            "code": "MSY",
+            "city": "New Orleans, LA",
+            "state": "LA"
+        },
+        {
+            "code": "MTJ",
+            "city": "Montrose/Delta, CO",
+            "state": "CO"
+        },
+        {
+            "code": "MVY",
+            "city": "Martha's Vineyard, MA",
+            "state": "MA"
+        },
+        {
+            "code": "MYR",
+            "city": "Myrtle Beach, SC",
+            "state": "SC"
+        },
+        {
+            "code": "OAJ",
+            "city": "Jacksonville/Camp Lejeune, NC",
+            "state": "NC"
+        },
+        {
+            "code": "OAK",
+            "city": "Oakland, CA",
+            "state": "CA"
+        },
+        {
+            "code": "OGD",
+            "city": "Ogden, UT",
+            "state": "UT"
+        },
+        {
+            "code": "OGG",
+            "city": "Kahului, HI",
+            "state": "HI"
+        },
+        {
+            "code": "OGS",
+            "city": "Ogdensburg, NY",
+            "state": "NY"
+        },
+        {
+            "code": "OKC",
+            "city": "Oklahoma City, OK",
+            "state": "OK"
+        },
+        {
+            "code": "OMA",
+            "city": "Omaha, NE",
+            "state": "NE"
+        },
+        {
+            "code": "OME",
+            "city": "Nome, AK",
+            "state": "AK"
+        },
+        {
+            "code": "ONT",
+            "city": "Ontario, CA",
+            "state": "CA"
+        },
+        {
+            "code": "ORD",
+            "city": "Chicago, IL",
+            "state": "IL"
+        },
+        {
+            "code": "ORF",
+            "city": "Norfolk, VA",
+            "state": "VA"
+        },
+        {
+            "code": "ORH",
+            "city": "Worcester, MA",
+            "state": "MA"
+        },
+        {
+            "code": "OTH",
+            "city": "North Bend/Coos Bay, OR",
+            "state": "OR"
+        },
+        {
+            "code": "OTZ",
+            "city": "Kotzebue, AK",
+            "state": "AK"
+        },
+        {
+            "code": "OWB",
+            "city": "Owensboro, KY",
+            "state": "KY"
+        },
+        {
+            "code": "PAE",
+            "city": "Everett, WA",
+            "state": "WA"
+        },
+        {
+            "code": "PAH",
+            "city": "Paducah, KY",
+            "state": "KY"
+        },
+        {
+            "code": "PBG",
+            "city": "Plattsburgh, NY",
+            "state": "NY"
+        },
+        {
+            "code": "PBI",
+            "city": "West Palm Beach/Palm Beach, FL",
+            "state": "FL"
+        },
+        {
+            "code": "PDX",
+            "city": "Portland, OR",
+            "state": "OR"
+        },
+        {
+            "code": "PGD",
+            "city": "Punta Gorda, FL",
+            "state": "FL"
+        },
+        {
+            "code": "PGV",
+            "city": "Greenville, NC",
+            "state": "NC"
+        },
+        {
+            "code": "PHF",
+            "city": "Newport News/Williamsburg, VA",
+            "state": "VA"
+        },
+        {
+            "code": "PHL",
+            "city": "Philadelphia, PA",
+            "state": "PA"
+        },
+        {
+            "code": "PHX",
+            "city": "Phoenix, AZ",
+            "state": "AZ"
+        },
+        {
+            "code": "PIA",
+            "city": "Peoria, IL",
+            "state": "IL"
+        },
+        {
+            "code": "PIB",
+            "city": "Hattiesburg/Laurel, MS",
+            "state": "MS"
+        },
+        {
+            "code": "PIE",
+            "city": "St. Petersburg, FL",
+            "state": "FL"
+        },
+        {
+            "code": "PIH",
+            "city": "Pocatello, ID",
+            "state": "ID"
+        },
+        {
+            "code": "PIR",
+            "city": "Pierre, SD",
+            "state": "SD"
+        },
+        {
+            "code": "PIT",
+            "city": "Pittsburgh, PA",
+            "state": "PA"
+        },
+        {
+            "code": "PLN",
+            "city": "Pellston, MI",
+            "state": "MI"
+        },
+        {
+            "code": "PNS",
+            "city": "Pensacola, FL",
+            "state": "FL"
+        },
+        {
+            "code": "PPG",
+            "city": "Pago Pago, TT",
+            "state": "TT"
+        },
+        {
+            "code": "PQI",
+            "city": "Presque Isle/Houlton, ME",
+            "state": "ME"
+        },
+        {
+            "code": "PRC",
+            "city": "Prescott, AZ",
+            "state": "AZ"
+        },
+        {
+            "code": "PSC",
+            "city": "Pasco/Kennewick/Richland, WA",
+            "state": "WA"
+        },
+        {
+            "code": "PSE",
+            "city": "Ponce, PR",
+            "state": "PR"
+        },
+        {
+            "code": "PSG",
+            "city": "Petersburg, AK",
+            "state": "AK"
+        },
+        {
+            "code": "PSM",
+            "city": "Portsmouth, NH",
+            "state": "NH"
+        },
+        {
+            "code": "PSP",
+            "city": "Palm Springs, CA",
+            "state": "CA"
+        },
+        {
+            "code": "PUB",
+            "city": "Pueblo, CO",
+            "state": "CO"
+        },
+        {
+            "code": "PUW",
+            "city": "Pullman, WA",
+            "state": "WA"
+        },
+        {
+            "code": "PVD",
+            "city": "Providence, RI",
+            "state": "RI"
+        },
+        {
+            "code": "PVU",
+            "city": "Provo, UT",
+            "state": "UT"
+        },
+        {
+            "code": "PWM",
+            "city": "Portland, ME",
+            "state": "ME"
+        },
+        {
+            "code": "RAP",
+            "city": "Rapid City, SD",
+            "state": "SD"
+        },
+        {
+            "code": "RDD",
+            "city": "Redding, CA",
+            "state": "CA"
+        },
+        {
+            "code": "RDM",
+            "city": "Bend/Redmond, OR",
+            "state": "OR"
+        },
+        {
+            "code": "RDU",
+            "city": "Raleigh/Durham, NC",
+            "state": "NC"
+        },
+        {
+            "code": "RFD",
+            "city": "Rockford, IL",
+            "state": "IL"
+        },
+        {
+            "code": "RHI",
+            "city": "Rhinelander, WI",
+            "state": "WI"
+        },
+        {
+            "code": "RIC",
+            "city": "Richmond, VA",
+            "state": "VA"
+        },
+        {
+            "code": "RIW",
+            "city": "Riverton/Lander, WY",
+            "state": "WY"
+        },
+        {
+            "code": "RKS",
+            "city": "Rock Springs, WY",
+            "state": "WY"
+        },
+        {
+            "code": "RNO",
+            "city": "Reno, NV",
+            "state": "NV"
+        },
+        {
+            "code": "ROA",
+            "city": "Roanoke, VA",
+            "state": "VA"
+        },
+        {
+            "code": "ROC",
+            "city": "Rochester, NY",
+            "state": "NY"
+        },
+        {
+            "code": "ROW",
+            "city": "Roswell, NM",
+            "state": "NM"
+        },
+        {
+            "code": "RST",
+            "city": "Rochester, MN",
+            "state": "MN"
+        },
+        {
+            "code": "RSW",
+            "city": "Fort Myers, FL",
+            "state": "FL"
+        },
+        {
+            "code": "SAF",
+            "city": "Santa Fe, NM",
+            "state": "NM"
+        },
+        {
+            "code": "SAN",
+            "city": "San Diego, CA",
+            "state": "CA"
+        },
+        {
+            "code": "SAT",
+            "city": "San Antonio, TX",
+            "state": "TX"
+        },
+        {
+            "code": "SAV",
+            "city": "Savannah, GA",
+            "state": "GA"
+        },
+        {
+            "code": "SBA",
+            "city": "Santa Barbara, CA",
+            "state": "CA"
+        },
+        {
+            "code": "SBN",
+            "city": "South Bend, IN",
+            "state": "IN"
+        },
+        {
+            "code": "SBP",
+            "city": "San Luis Obispo, CA",
+            "state": "CA"
+        },
+        {
+            "code": "SBY",
+            "city": "Salisbury, MD",
+            "state": "MD"
+        },
+        {
+            "code": "SCC",
+            "city": "Deadhorse, AK",
+            "state": "AK"
+        },
+        {
+            "code": "SCE",
+            "city": "State College, PA",
+            "state": "PA"
+        },
+        {
+            "code": "SCK",
+            "city": "Stockton, CA",
+            "state": "CA"
+        },
+        {
+            "code": "SDF",
+            "city": "Louisville, KY",
+            "state": "KY"
+        },
+        {
+            "code": "SEA",
+            "city": "Seattle, WA",
+            "state": "WA"
+        },
+        {
+            "code": "SFB",
+            "city": "Sanford, FL",
+            "state": "FL"
+        },
+        {
+            "code": "SFO",
+            "city": "San Francisco, CA",
+            "state": "CA"
+        },
+        {
+            "code": "SGF",
+            "city": "Springfield, MO",
+            "state": "MO"
+        },
+        {
+            "code": "SGU",
+            "city": "St. George, UT",
+            "state": "UT"
+        },
+        {
+            "code": "SHD",
+            "city": "Staunton, VA",
+            "state": "VA"
+        },
+        {
+            "code": "SHR",
+            "city": "Sheridan, WY",
+            "state": "WY"
+        },
+        {
+            "code": "SHV",
+            "city": "Shreveport, LA",
+            "state": "LA"
+        },
+        {
+            "code": "SIT",
+            "city": "Sitka, AK",
+            "state": "AK"
+        },
+        {
+            "code": "SJC",
+            "city": "San Jose, CA",
+            "state": "CA"
+        },
+        {
+            "code": "SJT",
+            "city": "San Angelo, TX",
+            "state": "TX"
+        },
+        {
+            "code": "SJU",
+            "city": "San Juan, PR",
+            "state": "PR"
+        },
+        {
+            "code": "SLC",
+            "city": "Salt Lake City, UT",
+            "state": "UT"
+        },
+        {
+            "code": "SLN",
+            "city": "Salina, KS",
+            "state": "KS"
+        },
+        {
+            "code": "SMF",
+            "city": "Sacramento, CA",
+            "state": "CA"
+        },
+        {
+            "code": "SMX",
+            "city": "Santa Maria, CA",
+            "state": "CA"
+        },
+        {
+            "code": "SNA",
+            "city": "Santa Ana, CA",
+            "state": "CA"
+        },
+        {
+            "code": "SPI",
+            "city": "Springfield, IL",
+            "state": "IL"
+        },
+        {
+            "code": "SPN",
+            "city": "Saipan, TT",
+            "state": "TT"
+        },
+        {
+            "code": "SPS",
+            "city": "Wichita Falls, TX",
+            "state": "TX"
+        },
+        {
+            "code": "SRQ",
+            "city": "Sarasota/Bradenton, FL",
+            "state": "FL"
+        },
+        {
+            "code": "STC",
+            "city": "St. Cloud, MN",
+            "state": "MN"
+        },
+        {
+            "code": "STL",
+            "city": "St. Louis, MO",
+            "state": "MO"
+        },
+        {
+            "code": "STS",
+            "city": "Santa Rosa, CA",
+            "state": "CA"
+        },
+        {
+            "code": "STT",
+            "city": "Charlotte Amalie, VI",
+            "state": "VI"
+        },
+        {
+            "code": "STX",
+            "city": "Christiansted, VI",
+            "state": "VI"
+        },
+        {
+            "code": "SUN",
+            "city": "Sun Valley/Hailey/Ketchum, ID",
+            "state": "ID"
+        },
+        {
+            "code": "SUX",
+            "city": "Sioux City, IA",
+            "state": "IA"
+        },
+        {
+            "code": "SWF",
+            "city": "Newburgh/Poughkeepsie, NY",
+            "state": "NY"
+        },
+        {
+            "code": "SWO",
+            "city": "Stillwater, OK",
+            "state": "OK"
+        },
+        {
+            "code": "SYR",
+            "city": "Syracuse, NY",
+            "state": "NY"
+        },
+        {
+            "code": "TBN",
+            "city": "Fort Leonard Wood, MO",
+            "state": "MO"
+        },
+        {
+            "code": "TLH",
+            "city": "Tallahassee, FL",
+            "state": "FL"
+        },
+        {
+            "code": "TOL",
+            "city": "Toledo, OH",
+            "state": "OH"
+        },
+        {
+            "code": "TPA",
+            "city": "Tampa, FL",
+            "state": "FL"
+        },
+        {
+            "code": "TRI",
+            "city": "Bristol/Johnson City/Kingsport, TN",
+            "state": "TN"
+        },
+        {
+            "code": "TTN",
+            "city": "Trenton, NJ",
+            "state": "NJ"
+        },
+        {
+            "code": "TUL",
+            "city": "Tulsa, OK",
+            "state": "OK"
+        },
+        {
+            "code": "TUS",
+            "city": "Tucson, AZ",
+            "state": "AZ"
+        },
+        {
+            "code": "TVC",
+            "city": "Traverse City, MI",
+            "state": "MI"
+        },
+        {
+            "code": "TWF",
+            "city": "Twin Falls, ID",
+            "state": "ID"
+        },
+        {
+            "code": "TXK",
+            "city": "Texarkana, AR",
+            "state": "AR"
+        },
+        {
+            "code": "TYR",
+            "city": "Tyler, TX",
+            "state": "TX"
+        },
+        {
+            "code": "TYS",
+            "city": "Knoxville, TN",
+            "state": "TN"
+        },
+        {
+            "code": "USA",
+            "city": "Concord, NC",
+            "state": "NC"
+        },
+        {
+            "code": "VCT",
+            "city": "Victoria, TX",
+            "state": "TX"
+        },
+        {
+            "code": "VEL",
+            "city": "Vernal, UT",
+            "state": "UT"
+        },
+        {
+            "code": "VLD",
+            "city": "Valdosta, GA",
+            "state": "GA"
+        },
+        {
+            "code": "VPS",
+            "city": "Valparaiso, FL",
+            "state": "FL"
+        },
+        {
+            "code": "WRG",
+            "city": "Wrangell, AK",
+            "state": "AK"
+        },
+        {
+            "code": "WYS",
+            "city": "West Yellowstone, MT",
+            "state": "MT"
+        },
+        {
+            "code": "XNA",
+            "city": "Fayetteville, AR",
+            "state": "AR"
+        },
+        {
+            "code": "XWA",
+            "city": "Williston, ND",
+            "state": "ND"
+        },
+        {
+            "code": "YAK",
+            "city": "Yakutat, AK",
+            "state": "AK"
+        },
+        {
+            "code": "YKM",
+            "city": "Yakima, WA",
+            "state": "WA"
+        },
+        {
+            "code": "YUM",
+            "city": "Yuma, AZ",
+            "state": "AZ"
+        }
+    ],
+    "airlines": [
+        "9E",
+        "AA",
+        "AS",
+        "B6",
+        "C5",
+        "DL",
+        "F9",
+        "G4",
+        "G7",
+        "HA",
+        "MQ",
+        "NK",
+        "OH",
+        "OO",
+        "PT",
+        "QX",
+        "UA",
+        "WN",
+        "YV",
+        "YX",
+        "ZW"
+    ]
+}
