@@ -603,7 +603,7 @@ A critical assessment of the best models shall be presented, clearly stating if 
 \section{DATA PROFILING}
 
 \subsection*{\textit{Data Dimensionality and Granularity}}
-\ctext[RGB]{190,190,190}{May be used to identify the most atomic granularity and two other different granularities to consider.  \textbf{Shall not exceed 500 characters.} The traffic dataset contains 5,952 records and 9 variables, with no missing values. Data was collected every 15 minutes over a two-month period, representing the most atomic granularity. Two additional granularities were derived through aggregation, hourly and daily. Hourly aggregation preserves intra-day traffic patterns while reducing noise, whereas daily aggregation emphasizes broader temporal behavior at the cost of short-term variability.}
+The traffic dataset contains 5,952 records and 9 variables, with no missing values. Data was collected every 15 minutes over a two-month period, representing the most atomic granularity. Two additional granularities were derived through aggregation, hourly and daily. Hourly aggregation preserves intra-day traffic patterns while reducing noise, whereas daily aggregation emphasizes broader temporal behavior at the cost of short-term variability.
 
 \begin{figure}[H]
 \centering\includegraphics[width=0.95\textwidth]{report_images/traffic_prediction_granularity_15min_Total.png}
@@ -621,7 +621,7 @@ A critical assessment of the best models shall be presented, clearly stating if 
 \end{figure}
 
 \subsection*{\textit{Data Distribution}}
-\ctext[RGB]{190,190,190}{Shall be used to perform the data analysis at those three different granularities, concerning the series distribution.  \textbf{Shall not exceed 500 characters.} At the original granularity, the series exhibits high variability and right-skewness, with frequent peak values. Hourly aggregation reduces dispersion and attenuates extreme observations, producing a more stable distribution. Daily aggregation further smooths the series, concentrating values around the mean. Lag plots and correlograms indicate strong short-term autocorrelation at the original granularity.}
+At the original granularity, the series exhibits high variability and right-skewness, with frequent peak values. Hourly aggregation reduces dispersion and attenuates extreme observations, producing a more stable distribution. Daily aggregation further smooths the series, concentrating values around the mean. Lag plots and correlograms indicate strong short-term autocorrelation at the original granularity.
 
 \begin{figure}[H]
 \centering\includegraphics[width=0.95\textwidth]{report_images/traffic_prediction_boxplot_Total.png}
@@ -645,7 +645,7 @@ A critical assessment of the best models shall be presented, clearly stating if 
 \end{figure}
 
 \subsection*{\textit{Data Stationarity}}
-\ctext[RGB]{190,190,190}{Shall be used to perform the data analysis at those three different granularities, concerning the series stationarity.  \textbf{Shall not exceed 300 characters.} The series is not strictly stationary due to a strong daily seasonal component and a level shift between months. However, within each month the series exhibits an approximately constant mean and variance. The residual component is centered around zero, with occasional large positive and negative spikes indicating short-term irregular behavior.}
+The series is not strictly stationary due to a strong daily seasonal component and a level shift between months. However, within each month the series exhibits an approximately constant mean and variance. The residual component is centered around zero, with occasional large positive and negative spikes indicating short-term irregular behavior.
 
 \begin{figure}[H]
 \centering\includegraphics[width=0.95\textwidth]{report_images/traffic_prediction_components_Total.png}
@@ -662,7 +662,7 @@ A critical assessment of the best models shall be presented, clearly stating if 
 \section{DATA TRANSFORMATION}
 
 \subsection*{\textit{Aggregation}}
-\ctext[RGB]{190,190,190}{Shall describe the results of applying three different aggregations over both datasets, and identifying the granularity chosen to proceed.  \textbf{Shall not exceed 300 characters.} Aggregations at 15-minute, hourly, and daily levels were evaluated. Since the original data is already sampled at 15-minute intervals, this aggregation provided no added value and retained high short-term variability. Daily aggregation excessively smoothed the series, increasing forecast error. Hourly aggregation achieved the best balance between noise reduction and temporal detail and was therefore selected.}
+Aggregations at 15-minute, hourly, and daily levels were evaluated. Since the original data is already sampled at 15-minute intervals, this aggregation provided no added value and retained high short-term variability. Daily aggregation excessively smoothed the series, increasing forecast error. Hourly aggregation achieved the best balance between noise reduction and temporal detail and was therefore selected.
 
 \begin{figure}[H]
     \centering
@@ -720,7 +720,7 @@ A critical assessment of the best models shall be presented, clearly stating if 
 
 
 \subsection*{\textit{Smoothing}}
-\ctext[RGB]{190,190,190}{Shall describe the results of applying smoothing transformations over both datasets, and identifying the best result to proceed.  \textbf{Shall not exceed 300 characters.} Smoothing was tested using rolling windows of 25, 50, 75, and 100 observations. All configurations produced nearly identical results, indicating that noise was not a dominant issue. Because window 25 had a slightly better performance it was selected.}
+Smoothing was tested using rolling windows of 25, 50, 75, and 100 observations. All configurations produced nearly identical results, indicating that noise was not a dominant issue. Because window 25 had a slightly better performance it was selected.
 
 \begin{figure}[H]
     \centering
@@ -792,7 +792,7 @@ A critical assessment of the best models shall be presented, clearly stating if 
 \end{figure}
 
 \subsection*{\textit{Differentiation}}
-\ctext[RGB]{190,190,190}{Shall describe the results of applying two consecutive differentiation of both datasets, and identifying the best result to proceed.  \textbf{Shall not exceed 300 characters.} First and second order differentiation were evaluated. First differentiation reduced trend and improved forecasting accuracy, particularly for linear regression. Second differentiation increased noise and degraded performance. Therefore, first order differentiation was selected.}
+First and second order differentiation were evaluated. First differentiation reduced trend and improved forecasting accuracy, particularly for linear regression. Second differentiation increased noise and degraded performance. Therefore, first order differentiation was selected.
 
 \begin{figure}[H]
     \centering
@@ -834,7 +834,7 @@ A critical assessment of the best models shall be presented, clearly stating if 
 \end{figure}
 
 \subsection*{\textit{Other transformations (Scaling)}}
-\ctext[RGB]{190,190,190}{Shall describe the results of applying other transformations over both datasets, and identifying the best result to proceed.  \textbf{Shall not exceed 500 characters.}The dataset contained no missing values, so imputation was unnecessary. Different scaling techniques were evaluated. Min-Max scaling achieved the lowest RMSE and MAE for both persistence and linear regression models, preserving temporal structure and relative magnitudes. Standard and Robust scaling resulted in poorer performance and were discarded.}
+The dataset contained no missing values, so imputation was unnecessary. Different scaling techniques were evaluated. Min-Max scaling achieved the lowest RMSE and MAE for both persistence and linear regression models, preserving temporal structure and relative magnitudes. Standard and Robust scaling resulted in poorer performance and were discarded.
 
 \begin{figure}[H]
     \centering
@@ -891,10 +891,10 @@ A critical assessment of the best models shall be presented, clearly stating if 
 \end{figure}
 
 \section{MODELS' EVALUATION}
-\ctext[RGB]{190,190,190}{Shall be used to summarise the transformations done over the original time series.  \textbf{Shall not exceed 500 characters.} All models were trained using a 75/25 train-test split on the hourly aggregated series. The final preparation  pipeline includes hourly aggregation, first-order differentiation, rolling mean smoothing (window=25), and Min-Max scaling. Forecasting performance was evaluated using RMSE and MAE, which were minimized to assess both accuracy and robustness across models. Due to the short time span and high volatility, several models failed to generalize to the test prediction.}
+All models were trained using a 75/25 train-test split on the hourly aggregated series. The final preparation  pipeline includes hourly aggregation, first-order differentiation, rolling mean smoothing (window=25), and Min-Max scaling. Forecasting performance was evaluated using RMSE and MAE, which were minimized to assess both accuracy and robustness across models. Due to the short time span and high volatility, several models failed to generalize to the test prediction.
 
 \subsection*{\textit{Simple Average Model}}
-\ctext[RGB]{190,190,190}{Shall be used to present the results achieved through the simple average model.  \textbf{Shall not exceed 200 characters.} The Simple Average model generated a constant forecast equal to the training mean. It failed to produce a test prediction, as it ignores temporal structure and variability, serving only as a naive reference baseline.}
+The Simple Average model generated a constant forecast equal to the training mean. It failed to produce a test prediction, as it ignores temporal structure and variability, serving only as a naive reference baseline.
 
 \begin{figure}[H]
 \centering\includegraphics[width=0.95\textwidth]{report_images/traffic_simpleAvg_forecast.png}
@@ -907,7 +907,7 @@ A critical assessment of the best models shall be presented, clearly stating if 
 \end{figure}
 
 \subsection*{\textit{Persistence Model}}
-\ctext[RGB]{190,190,190}{Shall be used to present the results achieved through the persistence model.  \textbf{Shall not exceed 500 characters.} The Persistence model performed strongly, particularly in the one-step-behind configuration. By directly exploiting short-term temporal dependence, it adapted well to abrupt changes and variance shifts. Its performance often matched or exceeded more complex models, highlighting the strong autocorrelation structure of the series.}
+The Persistence model performed strongly, particularly in the one-step-behind configuration. By directly exploiting short-term temporal dependence, it adapted well to abrupt changes and variance shifts. Its performance often matched or exceeded more complex models, highlighting the strong autocorrelation structure of the series.
 
 \begin{figure}[H]
 \centering\includegraphics[width=0.95\textwidth]{report_images/traffic_persistence_real_forecast.png}
@@ -936,7 +936,7 @@ A critical assessment of the best models shall be presented, clearly stating if 
 \end{figure}
 
 \subsection*{\textit{Rolling Mean Model}}
-\ctext[RGB]{190,190,190}{Shall be used to present the results achieved through the Rolling Mean forecasting algorithms.  \textbf{Shall not exceed 500 characters.} The Rolling Mean model excessively smoothed the series, removing informative short-term dynamics. As a result, it failed to adapt to abrupt changes and could not produce  test prediction, especially under variance shifts.}
+The Rolling Mean model excessively smoothed the series, removing informative short-term dynamics. As a result, it failed to adapt to abrupt changes and could not produce  test prediction, especially under variance shifts.
 
 \begin{figure}[H]
 \centering\includegraphics[width=0.95\textwidth]{report_images/traffic_rollingmean_R2_study.png}
@@ -955,7 +955,7 @@ A critical assessment of the best models shall be presented, clearly stating if 
 
 
 \subsection*{\textit{Linear Regression Model}}
-\ctext[RGB]{190,190,190}{Shall be used to present the results achieved through the simple average model.  \textbf{Shall not exceed 200 characters.} Despite benefiting from differentiation and scaling, Linear Regression failed to generalize to the test set. Its linear assumptions limited its capacity to model the non-linear and bursty behavior of traffic data.}
+Despite benefiting from differentiation and scaling, Linear Regression failed to generalize to the test set. Its linear assumptions limited its capacity to model the non-linear and bursty behavior of traffic data.
 
 \begin{figure}[H]
 \centering\includegraphics[width=0.95\textwidth]{report_images/traffic_linear_regression_forecast.png}
@@ -969,7 +969,7 @@ A critical assessment of the best models shall be presented, clearly stating if 
 
 
 \subsection*{\textit{Exponential Smoothing Model}}
-\ctext[RGB]{190,190,190}{Shall be used to present the results achieved through the Exponential Smoothing forecasting algorithms.  \textbf{Shall not exceed 500 characters.} Exponential Smoothing converged toward a near-constant forecast. When trained on smoothed data and evaluated on raw test data, it failed to adapt to variance changes, producing an ineffective test prediction.}
+Exponential Smoothing converged toward a near-constant forecast. When trained on smoothed data and evaluated on raw test data, it failed to adapt to variance changes, producing an ineffective test prediction.
 
 \begin{figure}[H]
 \centering\includegraphics[width=0.95\textwidth]{report_images/traffic_exponential_smoothing_R2_study.png}
@@ -987,7 +987,7 @@ A critical assessment of the best models shall be presented, clearly stating if 
 \end{figure}
 
 \subsection*{\textit{MLP Model}}
-\ctext[RGB]{190,190,190}{The MLP struggled to generalize due to the short learning horizon and limited data volume. Although capable of modeling non-linearities, it converged toward mean predictions and failed to produce a reliable test forecast, reflecting data scarcity and overfitting sensitivity.}
+The MLP struggled to generalize due to the short learning horizon and limited data volume. Although capable of modeling non-linearities, it converged toward mean predictions and failed to produce a reliable test forecast, reflecting data scarcity and overfitting sensitivity.
 
 \begin{figure}[H]
 \centering\includegraphics[width=0.95\textwidth]{report_images/traffic_mlp_r2_study.png}
@@ -1005,7 +1005,7 @@ A critical assessment of the best models shall be presented, clearly stating if 
 \end{figure}
 
 \subsection*{\textit{ARIMA Model}}
-\ctext[RGB]{190,190,190}{Shall be used to present the results achieved through the ARIMA forecasting algorithms.  \textbf{Shall not exceed 500 characters.} Univariate ARIMA failed to achieve a meaningful test prediction due to limited data length and unstable parameter estimation. In contrast, multivariate ARIMA showed improved performance, indicating that auxiliary variables contributed relevant temporal information absent in the univariate setup.}
+Univariate ARIMA failed to achieve a meaningful test prediction due to limited data length and unstable parameter estimation. In contrast, multivariate ARIMA showed improved performance, indicating that auxiliary variables contributed relevant temporal information absent in the univariate setup.
 
 \begin{figure}[H]
 \centering\includegraphics[width=0.95\textwidth]{report_images/traffic_arima_R2_study.png}
@@ -1038,7 +1038,7 @@ A critical assessment of the best models shall be presented, clearly stating if 
 \end{figure}
 
 \subsection*{\textit{LSTMs Model}}
-\ctext[RGB]{190,190,190}{Shall be used to present the results achieved through LSTMs.  \textbf{Shall not exceed 500 characters.}The univariate LSTM failed to outperform simpler models, producing near-constant forecasts due to variance suppression from training-only smoothing. However, the multivariate LSTM achieved a closer alignment with the test series, demonstrating the benefit of incorporating additional explanatory variables.}
+The univariate LSTM failed to outperform simpler models, producing near-constant forecasts due to variance suppression from training-only smoothing. However, the multivariate LSTM achieved a closer alignment with the test series, demonstrating the benefit of incorporating additional explanatory variables.
 
 \begin{figure}[H]
 \centering\includegraphics[width=0.95\textwidth]{report_images/LSTM_forecasting_diff.png}
@@ -1073,6 +1073,20 @@ A critical assessment of the best models shall be presented, clearly stating if 
 
 
 \section{CRITICAL ANALYSIS}
-\ctext[RGB]{190,190,190}{Shall be used to present a summary of the results achieved with the different forecasting techniques, and the impact of the different preparation tasks on their performance. A critical assessment of the best models shall be presented, clearly stating if the models seem to be good enough for the problem at hand. Additional charts may be presented here.  \textbf{Shall not exceed 2000 characters.}}
+Based on the extensive evaluation of multiple forecasting techniques and the impact of the data preparation pipeline, the following critical assessment summarizes the project's findings:
+\par
+\textbf{8.1 Impact of Data Preparation}
+The preparation tasks were vital in stabilizing the high-volatility traffic series. Hourly aggregation was the most influential step, as it filtered out significant short-term noise present in the 15-minute data while retaining essential daily patterns. First-order differentiation was critical for linear and statistical models, as it mitigated the non-stationarity caused by seasonal level shifts. While Min-Max scaling proved optimal for preserving the relative magnitudes necessary for neural networks and distance-based calculations, smoothing with a window of 25 provided marginal benefits, indicating that the signal-to-noise ratio was already sufficiently addressed by aggregation.
+\par
+\textbf{8.2 Model Performance and Generalization}
+The performance of the models varied significantly based on their architectural complexity and their ability to handle data scarcity:
+\begin{itemize}
+    \item Baseline Models: The Simple Average and Rolling Mean models were insufficient for this problem, as they converged to constant forecasts that failed to capture any temporal variability.
+    \item Persistence: Paradoxically, the Persistence model (one-step-behind) remained one of the strongest performers. This highlights the high degree of autocorrelation in traffic data, where the most recent observation is a powerful predictor of the immediate future.
+    \item Statistical and Linear Models: Linear Regression and Univariate ARIMA failed to generalize to the test set, as they were unable to capture the non-linear "bursty" behavior and high variance shifts of the traffic flow.
+    \item Deep Learning: Both MLPs and Univariate LSTMs struggled with generalization, likely due to the limited volume of training data (5,952 records) relative to their parameter complexity. However, Multivariate ARIMAX and Multivariate LSTMs showed a marked improvement. This indicates that traffic patterns are not solely dependent on their own history but are strongly influenced by the auxiliary variables included in the dataset.
+\end{itemize}
+\textbf{8.3 Conclusion on Model Suitability}
+While the Multivariate LSTM and ARIMAX models began to capture the underlying patterns of the test series, none of the complex models significantly outperformed the Persistence baseline in terms of pure error metrics. For a real-world traffic management application, these models are currently not robust enough for long-term forecasting due to their sensitivity to variance changes and data scarcity. Future improvements should focus on acquiring a larger temporal dataset to allow deep learning architectures to fully learn seasonal patterns without over-smoothing the results.
 
 \end{document}
