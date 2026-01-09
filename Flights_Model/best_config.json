@@ -1,7 +1,9 @@
 {
     "imputer": "Mean",
-    "outlier": "Keep",
+    "outlier": "Truncate_StDev",
     "scaler": "MinMax",
     "balancer": "Undersample",
-    "selection": "All"
+    "variance_threshold": 0.03,
+    "redundancy_threshold": 0.6,
+    "selection": "Optimized"
 }

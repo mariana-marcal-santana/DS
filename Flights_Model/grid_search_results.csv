@@ -1,8 +1,0 @@
-Model,Best_Params,Test_Recall
-NB,{'model__var_smoothing': 0.1} Thresh=0.70,0.18547711522351687
-LR,"{'model__C': 1, 'model__solver': 'lbfgs'} Thresh=0.65",0.2367679536973574
-KNN,"{'model__n_neighbors': 9, 'model__weights': 'distance'} Thresh=0.80",0.3346660574213693
-DT,"{'model__max_depth': 10, 'model__min_samples_leaf': 1} Thresh=0.80",0.3427004797806717
-RF,"{'model__max_depth': 20, 'model__n_estimators': 100} Thresh=0.80",0.40019800472165107
-GB,"{'model__learning_rate': 0.1, 'model__n_estimators': 100} Thresh=0.70",0.29083847384053
-MLP,"{'model__activation': 'tanh', 'model__hidden_layer_sizes': [100]} Thresh=0.70",0.41512451450765364

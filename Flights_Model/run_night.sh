@@ -12,19 +12,33 @@ rm -f best_config.json best_params.json grid_search_results.csv pipeline_full_ru
 # Re-create directories just in case python scripts expect them existing (though they typically create them)
 mkdir -p images/optimization images/training models
 
-# Phase 1: Optimization (Full Dataset)
-# We limit sample size here because KNN/NB tournaments don't need millions of rows.
-echo "=== PHASE 1: OPTIMIZATION \(Sample: 300k\) ==="
-python3 main.py --optimize --sample 300000 >> pipeline_full_run.log 2>&1
+# Parse Argument
+SAMPLE_SIZE=$1
+
+if [ -z "$SAMPLE_SIZE" ]; then
+    # Phase 1: Optimization
+    # NOTE: 100k is sufficient for Hyperparameter Optimization and allows the extensive Grid Search (RF/GB/MLP) to finish overnight.
+    # 600k would take drastically longer (days) due to O(N*Trees) complexity in RF/GB and O(N^2) in KNN.
+    CMD_OPT="python3 main.py --optimize --sample 200000"
+    # Phase 2: Final Training (Full Dataset)
+    CMD_TRAIN="python3 main.py --train_final"
+else
+    echo "Running Debug Mode with Sample $SAMPLE_SIZE"
+    CMD_OPT="python3 main.py --optimize --sample $SAMPLE_SIZE"
+    CMD_TRAIN="python3 main.py --train_final --sample $SAMPLE_SIZE"
+fi
+
+# Phase 1: Optimization
+echo "=== PHASE 1: OPTIMIZATION ==="
+$CMD_OPT >> pipeline_full_run.log 2>&1
 
 if [ $? -ne 0 ]; then
     echo "Optimization Failed. Check logs."
     exit 1
 fi
 
-# Phase 2: Final Training (Full Dataset)
-# uses --train_final to load params and train on full data without searching.
-echo "=== PHASE 2: FINAL TRAINING \(Full Dataset\) ==="
-python3 main.py --train_final >> pipeline_full_run.log 2>&1
+# Phase 2: Final Training
+echo "=== PHASE 2: FINAL TRAINING ==="
+$CMD_TRAIN >> pipeline_full_run.log 2>&1
 
 echo "Pipeline Finished at $(date)"

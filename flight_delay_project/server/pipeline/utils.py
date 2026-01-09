@@ -160,6 +160,7 @@ def make_pipeline_steps(config):
     if imp_name == "Mean": steps.append(('imp', SimpleImputer(strategy='mean').set_output(transform="pandas")))
     elif imp_name == "Median": steps.append(('imp', SimpleImputer(strategy='median').set_output(transform="pandas")))
     elif imp_name == "KNN": steps.append(('imp', KNNImputer(n_neighbors=5).set_output(transform="pandas")))
+    elif imp_name == "Constant": steps.append(('imp', SimpleImputer(strategy='constant', fill_value=-1).set_output(transform="pandas")))
 
     
     # 2. Outlier
@@ -207,6 +208,13 @@ def make_pipeline_steps(config):
 
 # Feature Engineering Class
 class FlightFeatureEngineer(BaseEstimator, TransformerMixin):
+    # Default attributes to prevent get_params/repr crash on legacy pickles
+    feature_names = None
+    airports_df = None
+    runways_df = None
+    planes_master_df = None
+    planes_acft_df = None
+
     def __init__(self, feature_names=None, airports_df=None, runways_df=None, planes_master_df=None, planes_acft_df=None):
         self.feature_names = feature_names
         
@@ -674,35 +682,4 @@ class FlightFeatureEngineer(BaseEstimator, TransformerMixin):
         
         return X_out
 
-def explain_pca_components(pca, feature_names, top_n=3):
-    """
-    Decodes PCA components into a human-readable string based on the top contributing features.
-    
-    Args:
-        pca: Fitted PCA object.
-        feature_names (list): List of original feature names.
-        top_n (int): Number of top contributors to show per component.
-        
-    Returns:
-        list[str]: Descriptive names for each component (e.g., "PC1 (DepDelay++ | Distance--)")
-    """
-    components = pca.components_
-    explained_labels = []
-    
-    for i, row in enumerate(components):
-        # Sort by absolute coefficient magnitude
-        indices = np.argsort(np.abs(row))[::-1][:top_n]
-        
-        parts = []
-        for idx in indices:
-            coeff = row[idx]
-            feat = feature_names[idx] if idx < len(feature_names) else f"Feat{idx}"
-            
-            # Simple sign indication
-            sign = "++" if coeff > 0 else "--"
-            parts.append(f"{feat}{sign}")
-            
-        label = f"PC{i+1} ({' | '.join(parts)})"
-        explained_labels.append(label)
-        
-    return explained_labels
+

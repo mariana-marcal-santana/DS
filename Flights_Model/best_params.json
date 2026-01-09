@@ -1,31 +1,32 @@
 {
-    "NB": {
-        "model__var_smoothing": 0.1
-    },
-    "LR": {
-        "model__C": 1,
-        "model__solver": "lbfgs"
-    },
-    "KNN": {
-        "model__n_neighbors": 9,
-        "model__weights": "distance"
-    },
-    "DT": {
-        "model__max_depth": 10,
-        "model__min_samples_leaf": 1
-    },
-    "RF": {
-        "model__max_depth": 20,
-        "model__n_estimators": 100
-    },
-    "GB": {
-        "model__learning_rate": 0.1,
-        "model__n_estimators": 100
-    },
-    "MLP": {
-        "model__activation": "tanh",
-        "model__hidden_layer_sizes": [
-            100
-        ]
-    }
+    "NB": [
+        "GaussianNB"
+    ],
+    "KNN": [
+        15,
+        "manhattan"
+    ],
+    "DT": [
+        "entropy",
+        2
+    ],
+    "RF": [
+        7,
+        0.7,
+        1500
+    ],
+    "GB": [
+        7,
+        0.1,
+        100
+    ],
+    "MLP": [
+        "invscaling",
+        0.005,
+        1000
+    ],
+    "LR": [
+        "l1",
+        500
+    ]
 }

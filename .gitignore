@@ -1,19 +1,20 @@
-**datasets
-.venv
-__pycache__
-*.py
-flights_drop_outliers.csv
-flights_truncate_outliers.csv
-flights_replacing_outliers.csv
-ReleasableAircraft
-DSLabs
-!forecasting/**/*.py
-!flight_delay_project/**/*.py
-report.aux
-report.log
-report.out
-report.pdf
-Flights_Model/context
-Flights_Model/dslabs
-Flights_Model/datasets
-Flights_Model/models/
+# Ignore everything
+*
+
+# Whitelist .gitignore itself
+!.gitignore
+
+# Whitelist flight_delay_project and its contents
+!flight_delay_project/
+
+# Standard Python/General Ignores (re-ignore things inside whitelisted directories if needed)
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+**/.env
+**/.venv
+**/venv/
+**/node_modules/
+**/.DS_Store
+**/.idea/
+**/.vscode/
